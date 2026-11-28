@@ -19,16 +19,18 @@ python3 -m http.server -d site 8000   # then http://localhost:8000  (?lang=en fo
 **Editable data lives in the `AYARLAR` block** at the top of the `<script>`. Bilingual fields are `{ tr: "...", en: "..." }`; `t()` picks the current language.
 - `KISI`: name, title, specialty, institution, address, optional `eposta` (academic/press contact) and `foto` (empty = "SK" monogram)
 - `YALE`: `goster` shows the Yale band; `simdi: true` also shows the hero "Şu anda" card, the facts row and the MHRS note in the FAQ. Set `simdi: false` when he is back: the band switches to past tense.
-- `HAKKINDA` (bio paragraphs, `{yayin}` / `{ilkYil}` are filled from the data), `ALANLAR` (focus-area cards), `YAYINLAR` (publications), `PROFILLER` (academic links), `SOSYAL` (social links), `SSS` (FAQ), `GUNCELLEME`
+- `HAKKINDA` (bio paragraphs; `{yayin}`, `{ilkYil}`, `{kitap}`, `{bildiri}` are filled from the data), `KARIYER` (CV timeline; `simdi` = ongoing, `yale` = follows `YALE.simdi`), `SERTIFIKA`, `ALANLAR` (focus-area cards), `YAYINLAR` (peer-reviewed publications), `KITAP` (book chapters), `BILDIRI` (oral presentations), `PROFILLER` (academic links), `SOSYAL` (social links), `SSS` (FAQ), `GUNCELLEME`
 - `METIN`: every fixed UI string in both languages. `*_title` keys may contain `<em>` and are injected with `data-i18n-html`; everything else uses `data-i18n` (textContent).
 
-Counts in the hero, cards, chips and bio are computed from `YAYINLAR`; never type a number into the text. Each publication's `alan` array must use `ALANLAR[].id` values; clicking a card or chip filters by it. New publications go at the top of `YAYINLAR` (newest first). `ilk: true` marks first-author papers.
+Counts in the hero, cards, chips, tabs and bio are computed from `YAYINLAR` / `KITAP` / `BILDIRI`; never type a number into the text. Publications mirror Sercan's own CV (source of truth); don't add a paper he hasn't confirmed. Each publication's `alan` array must use `ALANLAR[].id` values; clicking a card or chip filters by it (and switches to the Articles tab). New publications go at the top of `YAYINLAR` (newest first). `ilk: true` marks first-author papers. `doi` / `pmid` are optional; without a DOI the title is plain text.
+
+The publications section has three tabs (`#tabs`, `setTab()`): articles (filter chips + search), book chapters, oral presentations. On phones (≤620px) the tabs become wrapping pills.
 
 Lists are rendered by `render*()` functions; don't hardcode them in the HTML. In the HTML, `data-k="field"` gets text from `KISI`, `data-i18n` / `data-i18n-html` from `METIN`, `data-ico="name"` gets an icon from `ICONS`. Any data string interpolated into HTML must go through `esc()`. Language: `?lang=` param > `localStorage.dil` > browser language (tr → Turkish, anything else → English).
 
 **Theming:** colors are CSS custom properties on `:root`. Dark mode values are defined twice — under `@media (prefers-color-scheme: dark)` guarded by `:root:not([data-theme="light"])`, and under `:root[data-theme="dark"]` — so any token change must be made in both dark blocks. The Yale band is dark in both themes and overrides `--warm` locally.
 
-**Images** go under `site/images/`. A portrait should be vertical (4:5 on desktop; the frame becomes 1:1 on phones), set via `KISI.foto`.
+**Images** go under `site/images/`. `sercan-kantarci.jpg` is the portrait (from his CV, 880px wide; frame is 3:4 with `object-position: 50% 30%`), set via `KISI.foto`. `paylasim.jpg` (1200×630) is the social share image; scrapers need an absolute URL, so add `<meta property="og:image" content="https://<live address>/images/paylasim.jpg">` and `twitter:card` → `summary_large_image` once the live address is known. Personal phone number and birth year from his CV must not go on the site.
 
 ## Content rules (health information and advertising)
 
@@ -37,8 +39,8 @@ He works at a public hospital; the site is informational, not a private-practice
 - No patient testimonials, ratings, before/after images
 - Appointments only via MHRS / ALO 182; the site never collects patient data or offers online consultation
 - FAQ answers stay general and end in "decided after examination"; the "genel bilgilendirme amaçlıdır" footer and the 112 notice stay
-- Yale is described only as "üç aylık araştırma görevi"; no Yale logo or title he hasn't confirmed
+- Yale is described as in his CV: "Yale School of Medicine, 3-month visiting period (2026–2027)"; no Yale logo, no title he hasn't written himself
 
 ## Known placeholders
 
-See `MUSTERI.md` → Açık işler. In short: no photo (monogram), bio/FAQ texts are drafts awaiting his approval, social links and ORCID empty (hidden), publication list compiled from PubMed/DergiPark name searches and not yet checked by him.
+See `MUSTERI.md` → Açık işler. In short: bio is rewritten from his CV's "Interest" text and the FAQ/area texts are drafts awaiting his approval; social links, ORCID and e-mail empty (hidden); two publications lack a DOI and one lacks a journal name; og:image meta not added yet.

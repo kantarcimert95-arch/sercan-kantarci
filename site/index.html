@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Doç. Dr. Sercan Kantarcı · Kadın Hastalıkları ve Doğum</title>
-<meta name="description" content="Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. Laparoskopik, vNOTES ve robotik jinekolojik cerrahi, bilimsel yayınlar ve randevu bilgisi.">
+<meta name="description" content="Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. İleri laparoskopik cerrahi, ürojinekoloji, vNOTES ve robotik cerrahi; özgeçmiş, bilimsel yayınlar ve randevu bilgisi.">
 <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1418" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Doç. Dr. Sercan Kantarcı · Kadın Hastalıkları ve Doğum">
-<meta property="og:description" content="İzmir Tepecik Eğitim ve Araştırma Hastanesi. Laparoskopik, vNOTES ve robotik jinekolojik cerrahi; bilimsel yayınlar ve randevu bilgisi.">
+<meta property="og:description" content="İzmir Tepecik Eğitim ve Araştırma Hastanesi. Laparoskopik cerrahi, ürojinekoloji, vNOTES ve robotik cerrahi; özgeçmiş, yayınlar ve randevu bilgisi.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231D5A6B'/%3E%3Ctext x='16' y='21.6' font-family='Georgia,serif' font-size='15' font-style='italic' fill='%23F6F3EE' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js")</script>
@@ -120,7 +120,7 @@ p{margin:0}
 .mobile-nav{position:fixed; inset:var(--header-h) 0 auto 0; z-index:49; background:var(--bg); border-bottom:1px solid var(--line); padding:12px var(--gutter) 24px; display:grid; gap:2px; box-shadow:var(--shadow)}
 .mobile-nav a{padding:14px 4px; text-decoration:none; font-family:var(--f-display); font-size:1.4rem; border-bottom:1px solid var(--line)}
 .mobile-nav a:last-child{border-bottom:0}
-@media (max-width:920px){
+@media (max-width:1080px){
   .nav{display:none}
   .lang{margin-left:auto}
   .menu-btn{display:grid}
@@ -145,7 +145,9 @@ p{margin:0}
   radial-gradient(90% 60% at 30% 18%, var(--accent-soft), transparent 70%),
   radial-gradient(70% 50% at 85% 90%, var(--warm-soft), transparent 70%),
   linear-gradient(170deg, var(--bg-2), var(--surface)); border:1px solid var(--line)}
-.frame img{width:100%; height:100%; object-fit:cover}
+.frame img{width:100%; height:100%; object-fit:cover; object-position:50% 30%}
+.frame.has-photo{background:var(--bg-2); aspect-ratio:3/4}
+.frame.has-photo + .now{bottom:-26px}   /* fotoğrafta kart yüzü kapatmasın */
 .frame .rings{position:absolute; inset:0; width:100%; height:100%; color:var(--accent); opacity:.22}
 .monogram{position:absolute; inset:0; display:grid; place-items:center; font:italic 300 clamp(6rem, 15vw, 9.5rem)/1 var(--f-display); letter-spacing:-.06em; color:var(--accent); font-variation-settings:"opsz" 144}
 .frame-cap{position:absolute; left:0; right:0; bottom:22px; text-align:center; font-size:.7rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--muted)}
@@ -159,7 +161,7 @@ p{margin:0}
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr}
   .portrait{width:min(100%, 380px); justify-self:start}
-  .frame{aspect-ratio:1/1}
+  .frame:not(.has-photo){aspect-ratio:1/1}
   .frame-cap{display:none}
   .now{position:relative; left:auto; bottom:auto; margin:-44px 18px 0; max-width:none}
 }
@@ -181,8 +183,33 @@ p{margin:0}
 .facts dd{margin:0; font-weight:600; line-height:1.45}
 @media (max-width:860px){ .about{grid-template-columns:1fr} }
 
+/* ---------- Özgeçmiş ---------- */
+#ozgecmis{background:var(--bg-2)}
+.cv{display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, .95fr); gap:clamp(36px, 6vw, 88px); align-items:start}
+.timeline{list-style:none; margin:0; padding:0; position:relative}
+.timeline::before{content:""; position:absolute; left:7px; top:10px; bottom:10px; width:1px; background:var(--line)}
+.timeline li{position:relative; display:grid; grid-template-columns:120px minmax(0, 1fr); gap:6px 24px; padding:0 0 30px 36px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:""; position:absolute; left:0; top:7px; width:15px; height:15px; border-radius:50%; background:var(--bg-2); border:2px solid var(--accent)}
+.timeline li.simdi::before{background:var(--accent); box-shadow:0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent)}
+.tl-yil{font-family:var(--f-display); font-size:1.2rem; line-height:1.4; color:var(--accent); letter-spacing:-.01em; white-space:nowrap}
+.tl-body h3{font-size:1.06rem; line-height:1.4}
+.tl-body p{color:var(--muted); font-size:.95rem; line-height:1.55; margin-top:3px}
+.tl-tag{display:inline-block; margin-top:8px; padding:2px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:.72rem; font-weight:700; letter-spacing:.04em}
+.certs{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:8px 26px 10px; box-shadow:var(--shadow)}
+.certs h3{font-size:.76rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding:18px 0 6px}
+.certs ul{list-style:none; margin:0; padding:0}
+.certs li{display:grid; grid-template-columns:52px minmax(0, 1fr); gap:12px; padding:15px 0; border-top:1px solid var(--line)}
+.certs li b{font-family:var(--f-display); font-weight:450; font-size:1.05rem; color:var(--warm)}
+.certs li strong{display:block; font-weight:600; line-height:1.4}
+.certs li span{display:block; font-size:.86rem; color:var(--muted); line-height:1.45; margin-top:2px}
+@media (max-width:860px){ .cv{grid-template-columns:1fr} }
+@media (max-width:560px){
+  .timeline li{grid-template-columns:1fr; padding-left:32px}
+  .tl-yil{font-size:1.05rem}
+}
+
 /* ---------- Çalışma alanları ---------- */
-#alanlar{background:var(--bg-2)}
 .areas{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:16px}
 .area{position:relative; display:flex; flex-direction:column; gap:12px; text-align:left; padding:28px 26px 24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); cursor:pointer; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
 .area:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}
@@ -207,6 +234,20 @@ p{margin:0}
 @media (max-width:860px){ .band-grid{grid-template-columns:1fr} }
 
 /* ---------- Yayınlar ---------- */
+#yayinlar{background:var(--bg-2)}
+.tabs{display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:28px; overflow-x:auto; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{display:inline-flex; align-items:center; gap:8px; border:0; background:transparent; padding:12px 16px 14px; font-weight:650; font-size:.98rem; color:var(--muted); cursor:pointer; white-space:nowrap; border-bottom:2px solid transparent; margin-bottom:-1px; transition:color .2s, border-color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--accent)}
+.tab-n{font-size:.78rem; font-weight:700; padding:1px 8px; border-radius:999px; background:var(--surface); border:1px solid var(--line); color:var(--muted)}
+.tabs button[aria-selected="true"] .tab-n{background:var(--accent); border-color:var(--accent); color:var(--accent-contrast)}
+@media (max-width:620px){  /* telefonda sekmeler sarılan düğmeler olur */
+  .tabs{flex-wrap:wrap; gap:8px; border-bottom:0; overflow:visible}
+  .tabs button{padding:9px 14px; border:1px solid var(--line); border-radius:999px; margin:0; font-size:.92rem; background:var(--surface)}
+  .tabs button[aria-selected="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .tabs button[aria-selected="true"] .tab-n{background:var(--bg); color:var(--ink); border-color:var(--bg)}
+}
 .pub-tools{display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between; margin-bottom:12px}
 .chips{display:flex; flex-wrap:wrap; gap:8px}
 .chip{border:1px solid var(--line); background:var(--surface); padding:8px 14px; border-radius:999px; font-size:.86rem; font-weight:600; cursor:pointer; color:var(--muted); transition:all .2s ease}
@@ -243,7 +284,6 @@ p{margin:0}
 }
 
 /* ---------- SSS ---------- */
-#sss{background:var(--bg-2)}
 .faq-grid{display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:clamp(32px, 6vw, 80px); align-items:start}
 .faq-grid .sec-head{margin-bottom:0; position:sticky; top:calc(var(--header-h) + 32px)}
 .faq{display:grid; gap:12px}
@@ -260,6 +300,7 @@ p{margin:0}
 }
 
 /* ---------- İletişim ---------- */
+#iletisim{background:var(--bg-2)}
 .contact{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:28px 26px; display:flex; flex-direction:column; gap:14px}
 .card-ico{width:44px; height:44px; border-radius:13px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent)}
@@ -315,6 +356,7 @@ p{margin:0}
     </a>
     <nav class="nav" aria-label="Ana menü">
       <a href="#hakkinda" data-i18n="nav_hakkinda">Hakkında</a>
+      <a href="#ozgecmis" data-i18n="nav_ozgecmis">Özgeçmiş</a>
       <a href="#alanlar" data-i18n="nav_alanlar">Çalışma alanları</a>
       <a href="#yayinlar" data-i18n="nav_yayinlar">Yayınlar</a>
       <a href="#sss" data-i18n="nav_sss">Bilgi köşesi</a>
@@ -329,6 +371,7 @@ p{margin:0}
 </header>
 <nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobil menü">
   <a href="#hakkinda" data-i18n="nav_hakkinda">Hakkında</a>
+  <a href="#ozgecmis" data-i18n="nav_ozgecmis">Özgeçmiş</a>
   <a href="#alanlar" data-i18n="nav_alanlar">Çalışma alanları</a>
   <a href="#yayinlar" data-i18n="nav_yayinlar">Yayınlar</a>
   <a href="#sss" data-i18n="nav_sss">Bilgi köşesi</a>
@@ -379,6 +422,23 @@ p{margin:0}
     </div>
   </section>
 
+  <!-- Özgeçmiş -->
+  <section class="sec" id="ozgecmis">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="oz_eyebrow">Özgeçmiş</p>
+        <h2 data-i18n-html="oz_title"></h2>
+      </div>
+      <div class="cv">
+        <ol class="timeline reveal" id="timeline"></ol>
+        <aside class="certs reveal">
+          <h3 data-i18n="oz_sertifika">Sertifikalar ve kurslar</h3>
+          <ul id="certs"></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- Çalışma alanları -->
   <section class="sec" id="alanlar">
     <div class="wrap">
@@ -421,14 +481,27 @@ p{margin:0}
         <h2 data-i18n-html="pub_title"></h2>
         <p id="pubSub"></p>
       </div>
-      <div class="pub-tools">
-        <div class="chips" id="chips" role="group" aria-label="Filtre"></div>
-        <label class="search"><span data-ico="search"></span><input type="search" id="pubSearch" autocomplete="off"></label>
+      <div class="tabs" role="tablist" id="tabs">
+        <button type="button" role="tab" id="tab-makale" aria-controls="panel-makale" aria-selected="true"><span data-i18n="tab_makale">Makaleler</span><span class="tab-n" id="nMakale"></span></button>
+        <button type="button" role="tab" id="tab-kitap" aria-controls="panel-kitap" aria-selected="false" tabindex="-1"><span data-i18n="tab_kitap">Kitap bölümleri</span><span class="tab-n" id="nKitap"></span></button>
+        <button type="button" role="tab" id="tab-bildiri" aria-controls="panel-bildiri" aria-selected="false" tabindex="-1"><span data-i18n="tab_bildiri">Sözlü bildiriler</span><span class="tab-n" id="nBildiri"></span></button>
       </div>
-      <ol class="pubs" id="pubs" reversed></ol>
-      <div class="pub-foot">
-        <button class="btn btn-ghost" type="button" id="pubMore" hidden></button>
-        <p><span data-i18n="pub_note"></span> <a id="pubmedAll" target="_blank" rel="noopener" data-i18n="pub_pubmed_all"></a></p>
+      <div role="tabpanel" id="panel-makale" aria-labelledby="tab-makale">
+        <div class="pub-tools">
+          <div class="chips" id="chips" role="group" aria-label="Filtre"></div>
+          <label class="search"><span data-ico="search"></span><input type="search" id="pubSearch" autocomplete="off"></label>
+        </div>
+        <ol class="pubs" id="pubs"></ol>
+        <div class="pub-foot">
+          <button class="btn btn-ghost" type="button" id="pubMore" hidden></button>
+          <p><span data-i18n="pub_note"></span> <a id="pubmedAll" target="_blank" rel="noopener" data-i18n="pub_pubmed_all"></a></p>
+        </div>
+      </div>
+      <div role="tabpanel" id="panel-kitap" aria-labelledby="tab-kitap" hidden>
+        <ol class="pubs" id="kitaplar"></ol>
+      </div>
+      <div role="tabpanel" id="panel-bildiri" aria-labelledby="tab-bildiri" hidden>
+        <ol class="pubs" id="bildiriler"></ol>
       </div>
     </div>
   </section>
@@ -507,101 +580,171 @@ p{margin:0}
     ad: "Sercan",
     soyad: "Kantarcı",
     unvan: { tr: "Doç. Dr.", en: "Assoc. Prof." },
-    unvanUzun: { tr: "Doçent Doktor", en: "Associate Professor" },
+    unvanUzun: { tr: "Doçent Doktor (Ekim 2026)", en: "Associate Professor (October 2026)" },
     brans: { tr: "Kadın Hastalıkları ve Doğum", en: "Obstetrics & Gynecology" },
+    uzmanlik: { tr: "Kadın Hastalıkları ve Doğum Uzmanı (2022)", en: "Specialist in Obstetrics and Gynecology (2022)" },
     kurum: { tr: "SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi", en: "University of Health Sciences, İzmir Tepecik Training and Research Hospital" },
     klinik: { tr: "Kadın Hastalıkları ve Doğum Kliniği", en: "Department of Obstetrics and Gynecology" },
+    mezuniyet: { tr: "Dokuz Eylül Üniversitesi Tıp Fakültesi, 2017", en: "Dokuz Eylül University Faculty of Medicine, 2017" },
+    diller: { tr: "Türkçe (ana dil), İngilizce", en: "Turkish (native), English" },
     adres: "Güney Mah. 1140/1 Sok. No:1, 35180 Yenişehir, Konak / İzmir",
     eposta: "",   // akademik iş birliği ve basın için (hasta için değil); boşsa gizli
-    foto: ""      // örn. "images/sercan-kantarci.jpg" (dikey, 4:5); boşsa "SK" monogramı görünür
+    foto: "images/sercan-kantarci.jpg"   // dikey portre; boşsa "SK" monogramı görünür
   };
 
-  // Yale görevi. simdi: true iken hero'daki "Şu anda" kartı ve ilgili cümleler görünür.
+  // Yale görevi. simdi: true iken hero'daki "Şu anda" kartı ve ilgili satırlar görünür.
   // Dönüşte false yap: bant geçmiş zamanlı metne geçer, kart gizlenir.
   var YALE = {
     goster: true,
     simdi: true,
     metinSimdi: {
-      tr: "Doç. Dr. Sercan Kantarcı, üç aylık bir araştırma görevi için ABD'de, Yale Üniversitesi'nde bulunuyor. Görevin ardından İzmir Tepecik Eğitim ve Araştırma Hastanesi'ndeki klinik çalışmalarına dönecek.",
-      en: "Assoc. Prof. Sercan Kantarcı is currently in the United States for a three-month research appointment at Yale University. Afterwards he will return to his clinical work at İzmir Tepecik Training and Research Hospital."
+      tr: "Doç. Dr. Sercan Kantarcı, 2026–2027 döneminde Yale Tıp Fakültesi'nin (Yale School of Medicine) Kadın Hastalıkları, Doğum ve Üreme Bilimleri Bölümü'nde üç aylık misafir dönemini sürdürüyor.",
+      en: "Assoc. Prof. Sercan Kantarcı is spending a three-month visiting period in 2026–2027 at Yale School of Medicine, Department of Obstetrics, Gynecology & Reproductive Sciences."
     },
     metinGecmis: {
-      tr: "Doç. Dr. Sercan Kantarcı, 2026'da üç aylık bir araştırma görevi için ABD'de, Yale Üniversitesi'nde bulundu.",
-      en: "In 2026, Assoc. Prof. Sercan Kantarcı spent three months in the United States on a research appointment at Yale University."
+      tr: "Doç. Dr. Sercan Kantarcı, 2026–2027 döneminde Yale Tıp Fakültesi'nin (Yale School of Medicine) Kadın Hastalıkları, Doğum ve Üreme Bilimleri Bölümü'nde üç aylık bir misafir dönem geçirdi.",
+      en: "In 2026–2027, Assoc. Prof. Sercan Kantarcı spent a three-month visiting period at Yale School of Medicine, Department of Obstetrics, Gynecology & Reproductive Sciences."
     }
   };
 
+  // Kaynak: Sercan'ın özgeçmişi (2026-11-28). {yayin}, {ilkYil}, {kitap}, {bildiri} verilerden dolar.
   var HAKKINDA = [
     {
-      tr: "Doç. Dr. Sercan Kantarcı, Sağlık Bilimleri Üniversitesi İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği'nde görev yapıyor. Klinik çalışmalarının ve araştırmalarının merkezinde minimal invaziv (kapalı) jinekolojik cerrahi var: laparoskopik histerektomi, vNOTES (karında kesi olmadan, vajinal yoldan yapılan endoskopik cerrahi) ve robotik cerrahi.",
-      en: "Assoc. Prof. Sercan Kantarcı is an obstetrician-gynecologist at the Department of Obstetrics and Gynecology, University of Health Sciences İzmir Tepecik Training and Research Hospital, Türkiye. His clinical work and research centre on minimally invasive gynecologic surgery: laparoscopic hysterectomy, vNOTES (vaginal natural orifice transluminal endoscopic surgery) and robotic surgery."
+      tr: "Doç. Dr. Sercan Kantarcı, Sağlık Bilimleri Üniversitesi İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği'nde görev yapıyor. 2017'de Dokuz Eylül Üniversitesi Tıp Fakültesi'nden mezun oldu, uzmanlık eğitimini 2018–2022 yılları arasında Tepecik'te tamamladı ve Ekim 2026'da doçent unvanını aldı.",
+      en: "Assoc. Prof. Sercan Kantarcı practises at the Department of Obstetrics and Gynecology, University of Health Sciences İzmir Tepecik Training and Research Hospital, Türkiye. He graduated from Dokuz Eylül University Faculty of Medicine in 2017, completed his residency at Tepecik in 2018–2022 and was awarded the title of Associate Professor in October 2026."
     },
     {
-      tr: "Gebelik ve doğum alanında sezaryen sonrası iyileşme, ileri anne yaşında gebelik, adölesan gebelikler ve gebelik diyabeti üzerine çalıştı. Ameliyat güvenliği ve genç cerrahların eğitimi, çalışmalarında sık dönen konular arasında. {ilkYil} yılından bu yana ulusal ve uluslararası dergilerde yayımlanan {yayin} bilimsel makalede yazar olarak yer aldı.",
-      en: "In obstetrics, he has studied recovery after cesarean section, pregnancy at advanced maternal age, adolescent pregnancy and gestational diabetes. Surgical safety and the training of young surgeons are recurring themes in his work. Since {ilkYil} he has co-authored {yayin} scientific articles in national and international journals."
+      tr: "Klinik ve akademik çalışmalarının merkezinde ileri minimal invaziv (kapalı) jinekolojik cerrahi ve ürojinekoloji var. Yoğun hasta kabul eden bir üçüncü basamak merkezde çok sayıda laparoskopik ve ürojinekolojik ameliyatta deneyim kazandı; özellikle vNOTES (karında kesi olmadan, vajinal yoldan yapılan endoskopik cerrahi) ve robotik cerrahiyle ilgileniyor.",
+      en: "His clinical and academic work centres on advanced minimally invasive gynecologic surgery and urogynecology. At a high-volume tertiary referral centre he has gained experience across a large number of laparoscopic and urogynecologic procedures, with a particular interest in vNOTES (vaginal natural orifice transluminal endoscopic surgery) and robotic surgery."
+    },
+    {
+      tr: "Gebelik takibi ve doğum, obstetrik aciller, genel jinekoloji, fonksiyonel ve kozmetik jinekoloji ile menopoz dönemi bakımı da günlük pratiğinin parçası. Biyoistatistik ve araştırma yöntemleri eğitimini klinik sorulara sistematik yaklaşmak için kullanıyor; {ilkYil} yılından bu yana {yayin} hakemli yayın, {kitap} kitap bölümü ve {bildiri} sözlü bildiride yazar olarak yer aldı.",
+      en: "Pregnancy care and obstetric emergencies, general gynecology, functional and cosmetic gynecology and menopausal care are also part of his daily practice. Trained in biostatistics and research methodology, he approaches clinical questions systematically; since {ilkYil} he has co-authored {yayin} peer-reviewed publications, {kitap} book chapters and {bildiri} oral presentations."
     }
+  ];
+
+  // Özgeçmiş zaman çizelgesi (yeniden eskiye). simdi: devam eden görev; yale: YALE.simdi'ye bağlı.
+  var KARIYER = [
+    { yil: "2026–", simdi: true,
+      baslik: { tr: "Doçent, Kadın Hastalıkları ve Doğum", en: "Associate Professor of Obstetrics and Gynecology" },
+      yer: { tr: "SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi · Ekim 2026'dan beri", en: "University of Health Sciences, Tepecik Training and Research Hospital, İzmir · since October 2026" } },
+    { yil: "2026–2027", yale: true,
+      baslik: { tr: "Yale Tıp Fakültesi, üç aylık misafir dönem", en: "Yale School of Medicine, three-month visiting period" },
+      yer: { tr: "Kadın Hastalıkları, Doğum ve Üreme Bilimleri Bölümü · New Haven, ABD", en: "Department of Obstetrics, Gynecology & Reproductive Sciences · New Haven, CT, USA" } },
+    { yil: "2024–", simdi: true,
+      baslik: { tr: "Kadın Hastalıkları ve Doğum Uzmanı", en: "Attending Obstetrician and Gynecologist" },
+      yer: { tr: "Tepecik Eğitim ve Araştırma Hastanesi · İzmir", en: "Tepecik Training and Research Hospital · İzmir" } },
+    { yil: "2022–2024",
+      baslik: { tr: "Kadın Hastalıkları ve Doğum Uzmanı", en: "Attending Obstetrician and Gynecologist" },
+      yer: { tr: "Aydın Kadın Doğum ve Çocuk Hastalıkları Hastanesi · Aydın", en: "Aydın Obstetrics and Gynecology and Pediatrics Hospital · Aydın" } },
+    { yil: "2018–2022",
+      baslik: { tr: "Uzmanlık eğitimi, Kadın Hastalıkları ve Doğum", en: "Residency, Obstetrics and Gynecology" },
+      yer: { tr: "Tepecik Eğitim ve Araştırma Hastanesi · İzmir", en: "Tepecik Training and Research Hospital · İzmir" } },
+    { yil: "2017–2018",
+      baslik: { tr: "Pratisyen Hekim, Acil Servis", en: "General Practitioner, Emergency Department" },
+      yer: { tr: "Turhal Devlet Hastanesi · Tokat", en: "Turhal State Hospital · Tokat" } },
+    { yil: "2011–2017",
+      baslik: { tr: "Tıp Fakültesi", en: "Doctor of Medicine" },
+      yer: { tr: "Dokuz Eylül Üniversitesi Tıp Fakültesi · İzmir", en: "Dokuz Eylül University Faculty of Medicine · İzmir" } }
+  ];
+
+  var SERTIFIKA = [
+    { yil: 2026, ad: { tr: "FMF Teorik Kursu: 11–13. Hafta Ultrasonu", en: "FMF Theoretical Course: The 11–13 Weeks Scan" },
+      kurum: { tr: "Fetal Medicine Foundation · çevrim içi", en: "Fetal Medicine Foundation · online" } },
+    { yil: 2025, ad: { tr: "Genital Estetik ve Kozmetik Jinekoloji Cerrahi Eğitim Kursu", en: "Genital Aesthetic and Cosmetic Gynecology Surgical Training Course" },
+      kurum: { tr: "Uluslararası Jinekolojik Estetik Kongresi · İstanbul", en: "International Gynecologic Aesthetic Congress · Istanbul" } },
+    { yil: 2024, ad: { tr: "Hayvan Laboratuvarında Uygulamalı Laparoskopik Cerrahi Kursu", en: "Hands-on Laparoscopic Surgery Course in Animal Laboratory" },
+      kurum: { tr: "Jinekolojik Endoskopi Derneği, Medtronic İnovasyon Merkezi · İstanbul", en: "Gynecologic Endoscopy Society, Medtronic Innovation Center · Istanbul" } },
+    { yil: 2022, ad: { tr: "Neonatal Resüsitasyon Programı (NRP) Sertifikası", en: "Neonatal Resuscitation Program (NRP) Provider Certificate" },
+      kurum: { tr: "Tepecik Eğitim ve Araştırma Hastanesi · İzmir", en: "Tepecik Training and Research Hospital · İzmir" } },
+    { yil: 2021, ad: { tr: "VirtualEndo24: The Global View", en: "VirtualEndo24: The Global View" },
+      kurum: { tr: "European Accreditation Council for CME · çevrim içi", en: "European Accreditation Council for CME · online" } },
+    { yil: 2021, ad: { tr: "Biyoistatistik Kursu", en: "Biostatistics Course" },
+      kurum: { tr: "Ege Perinatoloji Derneği · çevrim içi", en: "Ege Perinatology Society · online" } }
   ];
 
   // Çalışma alanları. id, YAYINLAR[].alan ile eşleşir; kart tıklanınca yayınlar o alana göre süzülür.
   var ALANLAR = [
     { id: "vnotes", ico: "target",
       baslik: { tr: "vNOTES", en: "vNOTES" },
-      metin: { tr: "Karında kesi olmadan, vajinal yoldan yapılan endoskopik cerrahi. Histerektomi ve sarkma ameliyatlarında klasik laparoskopi ve robotik cerrahiyle karşılaştırmalı çalışmalar.",
-               en: "Endoscopic surgery through the vagina, with no abdominal incisions. Comparative studies against conventional laparoscopy and robotic surgery for hysterectomy and prolapse." } },
+      metin: { tr: "Karında kesi olmadan, vajinal yoldan yapılan endoskopik cerrahi. Robotik cerrahi ve klasik laparoskopiyle karşılaştırmalı öğrenme eğrisi ve sonuç çalışmaları.",
+               en: "Endoscopic surgery through the vagina, with no abdominal incisions. Comparative studies of learning curves and outcomes against robotic surgery and conventional laparoscopy." } },
     { id: "laparoskopi", ico: "scope",
       baslik: { tr: "Laparoskopik ve robotik cerrahi", en: "Laparoscopic & robotic surgery" },
-      metin: { tr: "Küçük kesilerle yapılan histerektomi ve miyom ameliyatları; idrar yolu yaralanmalarının erken tanısı, ameliyat sonrası ağrı ve iyileşme gibi güvenlik konuları.",
-               en: "Hysterectomy and fibroid surgery through small incisions, with a focus on safety: early detection of urinary tract injury, postoperative pain and recovery." } },
-    { id: "obstetri", ico: "heart",
-      baslik: { tr: "Gebelik ve doğum", en: "Pregnancy & birth" },
-      metin: { tr: "Sezaryen sonrası iyileşme, ileri anne yaşı, adölesan gebelik, gebelik diyabeti ve preeklampsi üzerine klinik araştırmalar.",
-               en: "Clinical research on recovery after cesarean section, advanced maternal age, adolescent pregnancy, gestational diabetes and preeclampsia." } },
+      metin: { tr: "Küçük kesilerle yapılan histerektomi ve diğer jinekolojik ameliyatlar; ameliyat güvenliği, komplikasyonların önlenmesi ve ameliyat sonrası iyileşme.",
+               en: "Hysterectomy and other gynecologic operations through small incisions; surgical safety, preventing complications and postoperative recovery." } },
     { id: "pelvik", ico: "layers",
-      baslik: { tr: "Pelvik taban", en: "Pelvic floor" },
-      metin: { tr: "Rahim ve mesane sarkması (pelvik organ prolapsusu) cerrahisi ve stres tipi idrar kaçırmanın görüntülemeyle değerlendirilmesi.",
-               en: "Surgery for pelvic organ prolapse and imaging assessment of stress urinary incontinence." } },
-    { id: "serviks", ico: "micro",
-      baslik: { tr: "Rahim ağzı ve yumurtalık", en: "Cervix & ovary" },
-      metin: { tr: "Rahim ağzı ön kanser lezyonlarının (CIN) tedavi sonrası takibi ve yumurtalık tümörlerinde biyobelirteç araştırmaları.",
-               en: "Follow-up of cervical precancerous lesions (CIN) after treatment, and biomarker research in ovarian tumours." } },
+      baslik: { tr: "Ürojinekoloji ve pelvik taban", en: "Urogynecology & pelvic floor" },
+      metin: { tr: "İdrar kaçırma, rahim ve mesane sarkması gibi pelvik taban sorunları; jinekolojik cerrahide idrar yolu yaralanmalarının önlenmesi ve erken tanısı.",
+               en: "Pelvic floor disorders such as urinary incontinence and prolapse; preventing and detecting urinary tract injury in gynecologic surgery." } },
+    { id: "obstetri", ico: "heart",
+      baslik: { tr: "Gebelik ve riskli gebelik", en: "Pregnancy & high-risk pregnancy" },
+      metin: { tr: "İleri anne yaşı, erken membran rüptürü, fetal ventrikülomegali, preeklampsi ve sezaryen sonrası iyileşme üzerine klinik araştırmalar.",
+               en: "Clinical research on advanced maternal age, preterm rupture of membranes, fetal ventriculomegaly, preeclampsia and recovery after cesarean section." } },
+    { id: "onkoloji", ico: "micro",
+      baslik: { tr: "Kadın kanserleri ve tarama", en: "Gynecologic cancers & screening" },
+      metin: { tr: "Rahim ağzı ön kanser lezyonları ve tarama; rahim içi (endometrium) ve yumurtalık kanserlerinde risk etkenleri ve biyobelirteç araştırmaları.",
+               en: "Cervical precancer and screening; risk factors and biomarker research in endometrial and ovarian cancer." } },
     { id: "egitim", ico: "cap",
-      baslik: { tr: "Cerrahi eğitim", en: "Surgical training" },
-      metin: { tr: "Genç uzmanların ilk ameliyat deneyimleri, laparoskopi simülatörleriyle eğitim ve yeni tekniklerin öğrenme eğrisi.",
-               en: "Early surgical experience of new specialists, simulator-based laparoscopy training and learning curves of new techniques." } }
+      baslik: { tr: "Cerrahi eğitim ve sonuçlar", en: "Surgical training & outcomes" },
+      metin: { tr: "Yeni uzmanların ilk ameliyat deneyimleri, simülatörle laparoskopi eğitimi, tekniklerin öğrenme eğrisi ve ameliyat sonrası erken dönem sonuçları.",
+               en: "Early surgical experience of new specialists, simulator-based laparoscopy training, learning curves and early postoperative outcomes." } }
   ];
 
-  // Yayınlar: PubMed ("Kantarci S" + İzmir/Tepecik) ve DergiPark profilinden, 2026-11-28.
-  // ilk: true → Sercan Kantarcı ilk yazar. yazar: ilk yazar (soyadı + baş harf). pmid yoksa yalnızca DOI bağlantısı çıkar.
+  // Hakemli yayınlar: Sercan'ın özgeçmişindeki 29 kayıt (2026-11-28), yeniden eskiye.
+  // ilk: true → Sercan Kantarcı ilk yazar. yazar: ilk yazar. doi/pmid yoksa bağlantı çıkmaz.
   var YAYINLAR = [
-    { yil: 2026, yazar: "Purut YE", baslik: "Same margin, different lesion: margin subtype, glandular involvement, and endocervical curettage status as predictors of residual CIN2+ at repeat loop electrosurgical excision procedure: An 11-year retrospective cohort study", dergi: "Rev Assoc Med Bras", doi: "10.1590/1806-9282.20261101", pmid: "43017952", alan: ["serviks"] },
-    { yil: 2026, yazar: "Dağlı U", baslik: "Origin-level uterine artery ligation in laparoscopic hysterectomy for intraligamentary myoma", dergi: "JSLS", doi: "10.4293/JSLS.2026.00090", pmid: "42910060", alan: ["laparoskopi"] },
-    { yil: 2026, yazar: "Sarıkaya S", baslik: "vNOTES versus laparoscopic lateral suspension for advanced pelvic organ prolapse: A single-center, single-surgeon retrospective cohort study", dergi: "J Clin Med", doi: "10.3390/jcm15187250", pmid: "42796022", alan: ["vnotes", "pelvik", "laparoskopi"] },
-    { yil: 2026, yazar: "Karabulut A", baslik: "Vulvar re-antisepsis and urinary tract infection after CO2 cystoscopy in laparoscopic hysterectomy", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.12428", pmid: "42682003", alan: ["laparoskopi"] },
-    { yil: 2026, yazar: "Bölükbaşı M", baslik: "Does prior cesarean section increase the risk of periumbilical adhesions in total laparoscopic hysterectomy?", dergi: "Wideochir Inne Tech Maloinwazyjne", doi: "10.20452/wiitm.2026.18035", pmid: "42582906", alan: ["laparoskopi"] },
-    { yil: 2026, yazar: "Karabulut A", baslik: "Emergency gynecologic surgery outcomes during working and off-hours", dergi: "JSLS", doi: "10.4293/JSLS.2026.00052", pmid: "42559505", alan: ["laparoskopi"] },
-    { yil: 2026, yazar: "Küçükatalay Ö", baslik: "Impact of intraperitoneal drain placement on postoperative pain after total laparoscopic hysterectomy", dergi: "JSLS", doi: "10.4293/JSLS.2026.00012", pmid: "42016898", alan: ["laparoskopi"] },
-    { yil: 2026, yazar: "Karabulut A", baslik: "Thiol-disulfide homeostasis in ovarian cancer: comparative analysis with benign neoplasia and healthy women", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.55257", pmid: "41982146", alan: ["serviks"] },
-    { yil: 2026, yazar: "Arkan K", baslik: "Revisiting maternal adiposity: subcutaneous fat thickness as a robust predictor of insulin requirement in gestational diabetes mellitus", dergi: "Ginekol Pol", doi: "10.5603/gpl.107816", pmid: "41879368", alan: ["obstetri"] },
-    { yil: 2026, yazar: "Ata C", baslik: "Comparison of elastography score and strain ratio values according to the presence of stress urinary incontinence in transperineal elastography", dergi: "Front Med (Lausanne)", doi: "10.3389/fmed.2026.1753479", pmid: "41816672", alan: ["pelvik"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Vulvar re-antisepsis and urinary tract infection after CO2 cystoscopy in laparoscopic hysterectomy", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.12428", pmid: "42682003", alan: ["pelvik", "laparoskopi"] },
+    { yil: 2026, yazar: "Bölükbaşı M", baslik: "Does prior cesarean section increase the risk of periumbilical adhesions in total laparoscopic hysterectomy?", dergi: "Videosurgery Miniinv", doi: "10.20452/wiitm.2026.18035", pmid: "42582906", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Thiol-disulfide homeostasis in ovarian cancer: comparative analysis with benign neoplasia and healthy women", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.55257", pmid: "41982146", alan: ["onkoloji"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Delayed motherhood: birth outcomes at extremely advanced maternal age: a retrospective cohort study", dergi: "Medicine (Baltimore)", doi: "10.1097/MD.0000000000047017", pmid: "41559997", alan: ["obstetri"] },
     { yil: 2026, yazar: "Karabulut A", baslik: "Risk factors for complicated tubo-ovarian abscess surgery", dergi: "JSLS", doi: "10.4293/JSLS.2025.00131", pmid: "41716563", alan: ["laparoskopi"] },
-    { yil: 2026, yazar: "Kantarcı S", ilk: true, baslik: "Role of postoperative renal ultrasound in identifying ureteral injury despite normal intraoperative jet flow", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.32784", pmid: "41700013", alan: ["laparoskopi"] },
-    { yil: 2026, yazar: "Karabulut A", baslik: "Delayed motherhood: Birth outcomes at extremely advanced maternal age: A retrospective cohort study", dergi: "Medicine (Baltimore)", doi: "10.1097/MD.0000000000047017", pmid: "41559997", alan: ["obstetri"] },
-    { yil: 2026, yazar: "Karabulut A", baslik: "Comparative clinical outcomes of V-NOTES and total laparoscopic hysterectomy: A one-year retrospective cohort study at a tertiary center", dergi: "Jinekoloji-Obstetrik ve Neonatoloji Tıp Dergisi", doi: "10.38136/jgon.1913993", alan: ["vnotes", "laparoskopi"] },
-    { yil: 2026, yazar: "Uçar İ", baslik: "Perinatal outcomes in adolescent pregnancies: A retrospective cohort study", dergi: "Ege Tıp Dergisi", doi: "10.19161/etd.1865019", alan: ["obstetri"] },
-    { yil: 2026, yazar: "Kantarcı S", ilk: true, baslik: "The impact of parietal peritoneal closure on postoperative recovery following cesarean section: A prospective observational study", dergi: "Ege Tıp Dergisi", doi: "10.19161/etd.1772256", alan: ["obstetri"] },
-    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Minimally invasive hysterectomy approaches: Comparative learning curves and perioperative outcomes of robotic versus V-NOTES techniques", dergi: "J Clin Med", doi: "10.3390/jcm14248743", pmid: "41464645", alan: ["vnotes", "laparoskopi", "egitim"] },
-    { yil: 2025, yazar: "İnan AH", baslik: "Efficiency and diagnostic utility of CO2 cystoscopy after laparoscopic gynecologic surgery", dergi: "JSLS", doi: "10.4293/JSLS.2025.00094", pmid: "41334492", alan: ["laparoskopi"] },
-    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Early emergency visits after laparoscopic hysterectomy: Risk factors and prevention", dergi: "JSLS", doi: "10.4293/JSLS.2025.00066", pmid: "40917156", alan: ["laparoskopi"] },
-    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Early surgical practice in obstetrics and gynecology specialization: Insights from the first 18 months", dergi: "Medicine (Baltimore)", doi: "10.1097/MD.0000000000043241", pmid: "40629580", alan: ["egitim"] },
+    { yil: 2026, yazar: "Ata C", baslik: "Comparison of elastography score and strain ratio values according to the presence of stress urinary incontinence in transperineal elastography", dergi: "Front Med (Lausanne)", doi: "10.3389/fmed.2026.1753479", pmid: "41816672", alan: ["pelvik"] },
+    { yil: 2026, yazar: "Kantarcı S", ilk: true, baslik: "Role of postoperative renal ultrasound in identifying ureteral injury despite normal intraoperative jet flow", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.32784", pmid: "41700013", alan: ["pelvik", "laparoskopi"] },
+    { yil: 2026, yazar: "Kantarcı S", ilk: true, baslik: "The impact of parietal peritoneal closure on postoperative recovery following cesarean section: a prospective observational study", dergi: "Ege Tıp Dergisi", doi: "10.19161/etd.1772256", alan: ["obstetri"] },
+    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Minimally invasive hysterectomy approaches: comparative learning curves and perioperative outcomes of robotic versus V-NOTES techniques", dergi: "J Clin Med", doi: "10.3390/jcm14248743", pmid: "41464645", alan: ["vnotes", "laparoskopi", "egitim"] },
+    { yil: 2025, yazar: "Uçar İ", baslik: "Pregnancy outcomes in isolated fetal cerebral ventriculomegaly", dergi: "J Fetal Med", doi: "10.1055/s-0046-1818536", alan: ["obstetri"] },
+    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Early emergency visits after laparoscopic hysterectomy: risk factors and prevention", dergi: "JSLS", doi: "10.4293/JSLS.2025.00066", pmid: "40917156", alan: ["laparoskopi", "egitim"] },
+    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Endometrial pathology in tamoxifen-treated breast cancer patients: correlation of endometrial thickness on ultrasound, preoperative sampling, and final pathology", dergi: "Anatol J Gen Med Res", doi: "10.4274/anatoljmed.2025.42385", alan: ["onkoloji"] },
+    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Early surgical practice in obstetrics and gynecology specialization: insights from the first 18 months", dergi: "Medicine (Baltimore)", doi: "10.1097/MD.0000000000043241", pmid: "40629580", alan: ["egitim"] },
     { yil: 2025, yazar: "İnan AH", baslik: "Effective use of laparoscopic simulators in gynecological training", dergi: "JSLS", doi: "10.4293/JSLS.2025.00017", pmid: "40342607", alan: ["egitim", "laparoskopi"] },
-    { yil: 2023, yazar: "Kantarcı S", ilk: true, baslik: "Analysis of hysterectomy trends in the last 5 years at a tertiary center", dergi: "Gynecol Minim Invasive Ther", doi: "10.4103/gmit.gmit_30_22", pmid: "37807992", alan: ["laparoskopi"] },
+    { yil: 2025, yazar: "İnan AH", baslik: "Efficiency and diagnostic utility of CO2 cystoscopy after laparoscopic gynecologic surgery", dergi: "JSLS", doi: "10.4293/JSLS.2025.00094", pmid: "41334492", alan: ["pelvik", "laparoskopi"] },
+    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Determination of factors affecting the latent period of periviable premature rupture of membranes: cases and evaluation of newborn outcomes", dergi: "J Fetal Med", alan: ["obstetri"] },
+    { yil: 2024, yazar: "Şenkaya AR", baslik: "Hemoglobin A1c level is associated with lymphovascular space invasion in diabetic endometrial cancer patients", dergi: "Gynecol Obstet Reprod Med", doi: "10.21613/gorm.2023.1386", alan: ["onkoloji"] },
+    { yil: 2024, yazar: "Gülaştı F", baslik: "Investigating maternal effects of positions applied in patients preparing for caesarean section under spinal anesthesia: a prospective randomized clinical study", dergi: "Turkiye Klinikleri J Anesthesiol Reanim", doi: "10.5336/anesthe.2023-99201", alan: ["obstetri"] },
+    { yil: 2023, yazar: "Kantarcı S", ilk: true, baslik: "Analysis of hysterectomy trends in the last 5 years at a tertiary center", dergi: "Gynecol Minim Invasive Ther", doi: "10.4103/gmit.gmit_30_22", pmid: "37807992", alan: ["laparoskopi", "egitim"] },
     { yil: 2023, yazar: "Karadaş B", baslik: "Comparison of relaxant effects of nifedipine and NS11021 on isolated umbilical arteries of healthy and preeclamptic pregnant women", dergi: "Eur J Obstet Gynecol Reprod Biol", doi: "10.1016/j.ejogrb.2022.12.009", pmid: "36508854", alan: ["obstetri"] },
-    { yil: 2023, yazar: "Yıldırım Karaca S", baslik: "Prediction model for residual high-grade cervical intraepithelial lesions", dergi: "Minerva Obstet Gynecol", doi: "10.23736/S2724-606X.22.04991-0", pmid: "35107237", alan: ["serviks"] },
-    { yil: 2023, yazar: "Özer M", baslik: "Evaluation of the effect of SARS-CoV-2 infection during pregnancy on fetal Doppler ultrasound parameters: A prospective study", dergi: "Medical Records", doi: "10.37990/medr.1345373", alan: ["obstetri"] },
-    { yil: 2023, yazar: "Özer M", baslik: "Evaluation of first trimester uterine artery resistance, placental volume and pregnancy outcomes in patients who had COVID-19 before pregnancy", dergi: "Jinekoloji-Obstetrik ve Neonatoloji Tıp Dergisi", doi: "10.38136/jgon.1345235", alan: ["obstetri"] },
-    { yil: 2021, yazar: "Yıldırım Karaca S", baslik: "Comparison of transendometrial myomectomy versus conventional myomectomy in cesarean section", dergi: "Eur J Obstet Gynecol Reprod Biol", doi: "10.1016/j.ejogrb.2021.10.019", pmid: "34731639", alan: ["obstetri"] }
+    { yil: 2023, yazar: "Özer M", baslik: "Evaluation of the effect of SARS-CoV-2 infection during pregnancy on fetal Doppler ultrasound parameters: a prospective study", dergi: "Medical Records", doi: "10.37990/medr.1345373", alan: ["obstetri"] },
+    { yil: 2023, yazar: "Özer M", baslik: "Evaluation of first trimester uterine artery resistance and placental volume in patients who had coronavirus disease-19 before pregnancy", dergi: "Jinekoloji-Obstetrik ve Neonatoloji Tıp Dergisi", doi: "10.38136/jgon.1345235", alan: ["obstetri"] },
+    { yil: 2023, yazar: "Yıldırım Karaca S", baslik: "Prediction model for residual high-grade cervical intraepithelial lesions", dergi: "Minerva Obstet Gynecol", doi: "10.23736/S2724-606X.22.04991-0", pmid: "35107237", alan: ["onkoloji"] },
+    { yil: 2023, yazar: "Özer M", baslik: "Placental histopathologic response in coronavirus disease-19 (COVID-19)", dergi: "", alan: ["obstetri"] },
+    { yil: 2021, yazar: "Yıldırım Karaca S", baslik: "Comparison of transendometrial myomectomy versus conventional myomectomy in cesarean section", dergi: "Eur J Obstet Gynecol Reprod Biol", doi: "10.1016/j.ejogrb.2021.10.019", pmid: "34731639", alan: ["obstetri"] },
+    { yil: 2021, yazar: "Kantarcı S", ilk: true, baslik: "Development and management of ovarian hyperstimulation syndrome in spontaneous singleton pregnancy", dergi: "Int J Reprod Contracept Obstet Gynecol", doi: "10.18203/2320-1770.ijrcog20213867", alan: ["obstetri"] },
+    { yil: 2021, yazar: "Akpak YK", baslik: "Diagnosis and management of iatrogenic ureteral injury in total laparoscopic hysterectomy", dergi: "Int J Reprod Contracept Obstet Gynecol", doi: "10.18203/2320-1770.ijrcog20213886", alan: ["pelvik", "laparoskopi"] },
+    { yil: 2021, yazar: "Çelik SOGI", baslik: "Advanced stage cervical carcinoma diagnosed one year after pregnancy: the importance of cervical cancer screening", dergi: "Int J Sci Rep", doi: "10.18203/issn.2454-2156.intjscirep20213263", alan: ["onkoloji"] },
+    { yil: 2021, yazar: "Gölbaşı C", baslik: "International Congress of Hysterectomy in All Aspects: oral & poster presentations abstract book", dergi: "Aegean J Obstet Gynecol", alan: ["laparoskopi"] }
   ];
   var PUBMED_ARAMA = "https://pubmed.ncbi.nlm.nih.gov/?term=Kantarci+S%5BAuthor%5D+AND+%28Tepecik+OR+Izmir%29&sort=date";
+
+  var KITAP = [
+    { yil: 2025, baslik: "Metabolic changes after hormonal treatment in transgender women",
+      kitap: "Health of Transgender Women: Gynecological, Hormonal, Sexual and Psychological Management", editor: "Balsak D, Aksin Ş", yayinevi: "Türkiye Klinikleri Yayınevi, Ankara" },
+    { yil: 2025, baslik: "Pelvic floor disorders",
+      kitap: "Urogynecological Surgery: Current Approaches and Treatments for Incontinence", editor: "Balsak D, Ege S, Aksin Ş, Çim N", yayinevi: "Türkiye Klinikleri Yayınevi, Ankara" }
+  ];
+
+  var BILDIRI = [
+    { yil: 2024, yazarlar: "Kilis S, Kantarcı S", baslik: "Cesarean scar pregnancy treated with local methotrexate injection: a case series", kongre: "UJOK Kongresi" },
+    { yil: 2024, yazarlar: "Kantarcı S, İnan AH", baslik: "Laparoscopic management of myoma torsion mimicking ovarian torsion in a 14-week pregnant patient: a case report", kongre: "UJOK Kongresi" },
+    { yil: 2024, yazarlar: "Yetimoğlu E, Kantarcı S", baslik: "Adolescent patient with obstetric anal sphincter injury: a case report", kongre: "UJOK Kongresi" },
+    { yil: 2023, yazarlar: "Kantarcı S", baslik: "Laparoscopic management of colon damage during total laparoscopic hysterectomy", kongre: "ASES International Fırat Scientific Research Congress" },
+    { yil: 2023, yazarlar: "Çetinel Kaygun B, Durmaz HO, Kantarcı S", baslik: "Tubal migration of an intrauterine contraceptive device: a case report", kongre: "UJOK Kongresi" },
+    { yil: 2022, yazarlar: "Kantarcı S, Karabulut A, Güneş D", baslik: "Management of a case with bilateral double J catheter who developed urosepsis and wound infection after cesarean section", kongre: "International Congress on Obstetrics and Gynecology" },
+    { yil: 2022, yazarlar: "Kantarcı S, İleri A", baslik: "Evaluation of risk factors for conversion in laparoscopic hysterectomy cases in our clinic", kongre: "TJOD Kongresi" },
+    { yil: 2021, yazarlar: "Kantarcı S, İnan AH", baslik: "Management of a non-communicating unicornuate uterus with laparoscopic hemihysterectomy", kongre: "International Hysterectomy Congress" },
+    { yil: 2021, yazarlar: "Ömeroğlu İ, Kantarcı S", baslik: "Twin reversed arterial perfusion (TRAP) sequence: a case report", kongre: "International Cyprus Obstetrics and Gynecology Congress" },
+    { yil: 2021, yazarlar: "Yıldırım Karaca S, Kantarcı S, Bulut S", baslik: "Comparison of transendometrial myomectomy versus conventional myomectomy during cesarean section in women with anterior segment fibroids", kongre: "International Cyprus Obstetrics and Gynecology Congress" }
+  ];
 
   var PROFILLER = [
     { ad: "PubMed", not: { tr: "Uluslararası makaleler", en: "International articles" }, url: PUBMED_ARAMA },
@@ -633,7 +776,7 @@ p{margin:0}
     { s: { tr: "Muayene randevusu nasıl alınır?", en: "How can I book an appointment?" },
       c: { tr: "Doç. Dr. Sercan Kantarcı, bir kamu hastanesi olan SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi'nde çalışmaktadır. Randevular Merkezi Hekim Randevu Sistemi (MHRS) üzerinden alınır: mhrs.gov.tr, MHRS mobil uygulaması ya da ALO 182.",
            en: "Assoc. Prof. Kantarcı works at a public hospital, University of Health Sciences İzmir Tepecik Training and Research Hospital. Appointments are made through Türkiye's Central Physician Appointment System (MHRS): mhrs.gov.tr, the MHRS mobile app, or by calling 182 within Türkiye." },
-      ekYale: { tr: "Yurt dışındaki araştırma görevi sürerken randevu açık olmayabilir.", en: "While he is abroad for research, appointments may not be available." } },
+      ekYale: { tr: "Yurt dışındaki misafir dönemi sürerken randevu açık olmayabilir.", en: "While he is abroad on his visiting period, appointments may not be available." } },
     { s: { tr: "Bu siteden ya da sosyal medyadan tıbbi soru sorabilir miyim?", en: "Can I ask medical questions through this site or social media?" },
       c: { tr: "Bu site ve sosyal medya hesapları genel bilgilendirme amaçlıdır. Muayene edilmeden tanı konulamaz ve kişiye özel tedavi önerilemez; bu nedenle mesajla tıbbi danışmanlık verilmez. Şikâyetiniz varsa bir kadın hastalıkları ve doğum uzmanına muayene olun, acil durumda 112'yi arayın.",
            en: "This site and the social media accounts are for general information. A diagnosis cannot be made, nor treatment recommended, without an examination, so no medical advice is given by message. If you have symptoms, see an obstetrician-gynecologist; in an emergency call 112 in Türkiye or your local emergency number." } }
@@ -645,21 +788,22 @@ p{margin:0}
   var METIN = {
     skip:          { tr: "İçeriğe geç", en: "Skip to content" },
     nav_hakkinda:  { tr: "Hakkında", en: "About" },
+    nav_ozgecmis:  { tr: "Özgeçmiş", en: "CV" },
     nav_alanlar:   { tr: "Çalışma alanları", en: "Focus areas" },
     nav_yayinlar:  { tr: "Yayınlar", en: "Publications" },
     nav_sss:       { tr: "Bilgi köşesi", en: "FAQ" },
     nav_iletisim:  { tr: "İletişim", en: "Contact" },
     menu:          { tr: "Menü", en: "Menu" },
-    hero_lede:     { tr: "İzmir Tepecik Eğitim ve Araştırma Hastanesi'nde kadın hastalıkları ve doğum uzmanı. Laparoskopik, vNOTES ve robotik jinekolojik cerrahi üzerine çalışıyor; kanıta dayalı tıbbı herkesin anlayacağı bir dille paylaşmayı önemsiyor.",
-                     en: "Obstetrician-gynecologist at İzmir Tepecik Training and Research Hospital, working on laparoscopic, vNOTES and robotic gynecologic surgery, and committed to sharing evidence-based medicine in plain language." },
+    hero_lede:     { tr: "İzmir Tepecik Eğitim ve Araştırma Hastanesi'nde kadın hastalıkları ve doğum uzmanı. İleri laparoskopik cerrahi, ürojinekoloji, vNOTES ve robotik cerrahi üzerine çalışıyor; kanıta dayalı tıbbı herkesin anlayacağı bir dille paylaşmayı önemsiyor.",
+                     en: "Obstetrician-gynecologist at İzmir Tepecik Training and Research Hospital, working on advanced laparoscopic surgery, urogynecology, vNOTES and robotic surgery, and committed to sharing evidence-based medicine in plain language." },
     cta_yayin:     { tr: "Yayınları incele", en: "Explore publications" },
     cta_randevu:   { tr: "Randevu bilgisi", en: "Appointments" },
-    stat_yayin:    { tr: "bilimsel yayın", en: "scientific publications" },
+    stat_yayin:    { tr: "hakemli yayın", en: "peer-reviewed publications" },
     stat_ilk:      { tr: "ilk yazarlı makale", en: "first-author papers" },
-    stat_yil:      { tr: "{yil} yılında yayımlanan makale", en: "papers published in {yil}" },
+    stat_bildiri:  { tr: "kongre bildirisi", en: "oral presentations" },
     now_label:     { tr: "Şu anda", en: "Currently" },
-    now_title:     { tr: "Yale Üniversitesi", en: "Yale University" },
-    now_sub:       { tr: "New Haven, ABD · Araştırma görevi", en: "New Haven, USA · Research appointment" },
+    now_title:     { tr: "Yale Tıp Fakültesi", en: "Yale School of Medicine" },
+    now_sub:       { tr: "New Haven, ABD · Misafir dönem", en: "New Haven, USA · Visiting period" },
     frame_cap:     { tr: "İzmir · New Haven", en: "İzmir · New Haven" },
     hk_eyebrow:    { tr: "Hakkında", en: "About" },
     hk_title:      { tr: "Kapalı ameliyat, <em>açık</em> anlatım.", en: "Minimally invasive surgery, <em>openly</em> explained." },
@@ -668,20 +812,29 @@ p{margin:0}
     f_brans:       { tr: "Uzmanlık", en: "Specialty" },
     f_kurum:       { tr: "Kurum", en: "Institution" },
     f_simdi:       { tr: "Şu anda", en: "Currently" },
-    f_simdi_v:     { tr: "Yale Üniversitesi, New Haven (ABD) · araştırma görevi", en: "Yale University, New Haven (USA) · research appointment" },
-    f_odak:        { tr: "Odak", en: "Focus" },
-    f_odak_v:      { tr: "Minimal invaziv jinekolojik cerrahi", en: "Minimally invasive gynecologic surgery" },
+    f_simdi_v:     { tr: "Yale Tıp Fakültesi, New Haven (ABD) · misafir dönem", en: "Yale School of Medicine, New Haven (USA) · visiting period" },
+    f_mezun:       { tr: "Mezuniyet", en: "Medical degree" },
+    f_dil:         { tr: "Diller", en: "Languages" },
+    oz_eyebrow:    { tr: "Özgeçmiş", en: "Curriculum vitae" },
+    oz_title:      { tr: "Eğitim ve <em>görevler</em>", en: "Training and <em>positions</em>" },
+    oz_sertifika:  { tr: "Sertifikalar ve kurslar", en: "Certifications and courses" },
+    oz_simdi:      { tr: "Devam ediyor", en: "Ongoing" },
     al_eyebrow:    { tr: "Çalışma alanları", en: "Focus areas" },
     al_title:      { tr: "Klinik ve akademik <em>odak</em>", en: "Clinical and academic <em>focus</em>" },
     al_sub:        { tr: "Yayınlarından derlenen başlıca alanlar. Bir alana dokunun, o alandaki makaleleri görün.", en: "The main areas, drawn from his publications. Tap an area to see the related papers." },
     al_count:      { tr: "{n} yayın", en: "{n} papers", en1: "1 paper" },
-    yale_eyebrow:  { tr: "2026 · New Haven, ABD", en: "2026 · New Haven, USA" },
-    yale_title:    { tr: "Yale Üniversitesi'nde <em>araştırma</em>", en: "<em>Research</em> at Yale University" },
+    yale_eyebrow:  { tr: "2026–2027 · New Haven, ABD", en: "2026–2027 · New Haven, USA" },
+    yale_title:    { tr: "Yale Tıp Fakültesi'nde <em>misafir dönem</em>", en: "Visiting period at <em>Yale</em>" },
     coord_nh:      { tr: "41.31° K · 72.93° B", en: "41.31° N · 72.93° W" },
     coord_iz:      { tr: "38.42° K · 27.14° D", en: "38.42° N · 27.14° E" },
     pub_eyebrow:   { tr: "Yayınlar", en: "Publications" },
     pub_title:     { tr: "Bilimsel <em>çalışmalar</em>", en: "Scientific <em>work</em>" },
-    pub_sub:       { tr: "{n} makale, {ilk}–{son}. Başlığa tıklayınca makalenin yayımlandığı sayfa açılır.", en: "{n} articles, {ilk}–{son}. Click a title to open the article at the publisher." },
+    pub_sub:       { tr: "{n} hakemli yayın ({ilk}–{son}), {kitap} kitap bölümü ve {bildiri} sözlü bildiri. Başlığa tıklayınca makalenin yayımlandığı sayfa açılır.", en: "{n} peer-reviewed publications ({ilk}–{son}), {kitap} book chapters and {bildiri} oral presentations. Click a title to open the article at the publisher." },
+    tab_makale:    { tr: "Makaleler", en: "Articles" },
+    tab_kitap:     { tr: "Kitap bölümleri", en: "Book chapters" },
+    tab_bildiri:   { tr: "Sözlü bildiriler", en: "Oral presentations" },
+    kitap_in:      { tr: "Kitap:", en: "In:" },
+    kitap_ed:      { tr: "Editörler:", en: "Eds." },
     pub_all:       { tr: "Tümü", en: "All" },
     pub_first:     { tr: "İlk yazar", en: "First author" },
     pub_search:    { tr: "Ara: konu, dergi, yazar", en: "Search topic, journal, author" },
@@ -689,8 +842,8 @@ p{margin:0}
     pub_more:      { tr: "Tümünü göster ({n})", en: "Show all ({n})" },
     pub_less:      { tr: "Daha az göster", en: "Show fewer" },
     pub_etal:      { tr: "ve ark.", en: "et al." },
-    pub_note:      { tr: "Liste PubMed ve DergiPark kayıtlarından derlenmiştir.", en: "Compiled from PubMed and DergiPark records." },
-    pub_pubmed_all:{ tr: "PubMed'de tümünü gör", en: "View all on PubMed" },
+    pub_note:      { tr: "Liste Doç. Dr. Kantarcı'nın özgeçmişinden alınmıştır.", en: "Taken from Assoc. Prof. Kantarcı's CV." },
+    pub_pubmed_all:{ tr: "PubMed'de gör", en: "View on PubMed" },
     sss_eyebrow:   { tr: "Bilgi köşesi", en: "Patient information" },
     sss_title:     { tr: "Sık sorulan <em>sorular</em>", en: "Frequently asked <em>questions</em>" },
     sss_sub:       { tr: "Genel bilgilendirme amaçlıdır. Her hastanın durumu farklıdır; tedavi kararı muayene sonrası hekiminizle birlikte verilir.", en: "For general information only. Every patient is different; treatment decisions are made with your doctor after an examination." },
@@ -710,8 +863,8 @@ p{margin:0}
     footer_note:   { tr: "Bu site genel bilgilendirme amaçlıdır; muayene, tanı ve tedavinin yerine geçmez.", en: "This website is for general information only and is not a substitute for examination, diagnosis or treatment." },
     footer_upd:    { tr: "Son güncelleme", en: "Last updated" },
     doc_title:     { tr: "Doç. Dr. Sercan Kantarcı · Kadın Hastalıkları ve Doğum", en: "Assoc. Prof. Sercan Kantarcı, MD · Obstetrics & Gynecology" },
-    doc_desc:      { tr: "Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. Laparoskopik, vNOTES ve robotik jinekolojik cerrahi, bilimsel yayınlar ve randevu bilgisi.",
-                     en: "Assoc. Prof. Sercan Kantarcı, Department of Obstetrics and Gynecology, İzmir Tepecik Training and Research Hospital. Laparoscopic, vNOTES and robotic gynecologic surgery, publications and appointment information." }
+    doc_desc:      { tr: "Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. İleri laparoskopik cerrahi, ürojinekoloji, vNOTES ve robotik cerrahi; özgeçmiş, bilimsel yayınlar ve randevu bilgisi.",
+                     en: "Assoc. Prof. Sercan Kantarcı, Department of Obstetrics and Gynecology, İzmir Tepecik Training and Research Hospital. Advanced laparoscopic surgery, urogynecology, vNOTES and robotic surgery; CV, publications and appointment information." }
   };
   /* =========================================== */
 
@@ -776,9 +929,10 @@ p{margin:0}
     yayin: YAYINLAR.length,
     ilk: YAYINLAR.filter(function(p){ return p.ilk; }).length,
     ilkYil: Math.min.apply(null, yillar),
-    sonYil: Math.max.apply(null, yillar)
+    sonYil: Math.max.apply(null, yillar),
+    kitap: KITAP.length,
+    bildiri: BILDIRI.length
   };
-  SAYI.sonYilAdet = YAYINLAR.filter(function(p){ return p.yil === SAYI.sonYil; }).length;
   function alanAdet(id){ return YAYINLAR.filter(function(p){ return p.alan.indexOf(id) > -1; }).length; }
   function alanAdlari(p){ // başlıklar İngilizce; Türkçe aramada alan adları da eşleşsin
     return ALANLAR.filter(function(a){ return p.alan.indexOf(a.id) > -1; })
@@ -808,12 +962,13 @@ p{margin:0}
     $("#stats").innerHTML = [
       [SAYI.yayin, m("stat_yayin")],
       [SAYI.ilk, m("stat_ilk")],
-      [SAYI.sonYilAdet, m("stat_yil", { yil: SAYI.sonYil })]
+      [SAYI.bildiri, m("stat_bildiri")]
     ].map(function(s){ return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join("");
 
     var frame = $("#frame");
+    frame.classList.toggle("has-photo", !!KISI.foto);
     if (KISI.foto){
-      frame.innerHTML = '<img src="' + esc(KISI.foto) + '" alt="' + esc(t(KISI.unvan) + " " + tamAd()) + '" width="880" height="1100">';
+      frame.innerHTML = '<img src="' + esc(KISI.foto) + '" alt="' + esc(t(KISI.unvan) + " " + tamAd()) + '" width="880" height="1269" fetchpriority="high">';
     } else {
       frame.innerHTML =
         '<svg class="rings" viewBox="0 0 400 500" fill="none" stroke="currentColor" aria-hidden="true">' +
@@ -827,17 +982,33 @@ p{margin:0}
 
   /* ---------- Hakkında ---------- */
   function renderBio(){
-    var vars = { yayin: SAYI.yayin, ilkYil: SAYI.ilkYil };
+    var vars = { yayin: SAYI.yayin, ilkYil: SAYI.ilkYil, kitap: SAYI.kitap, bildiri: SAYI.bildiri };
     $("#bio").innerHTML = HAKKINDA.map(function(p){ return '<p>' + esc(doldur(t(p), vars)) + '</p>'; }).join("");
 
     var rows = [
       [m("f_unvan"), t(KISI.unvanUzun)],
-      [m("f_brans"), t(KISI.brans)],
+      [m("f_brans"), t(KISI.uzmanlik)],
       [m("f_kurum"), t(KISI.kurum)],
-      [m("f_odak"), m("f_odak_v")]
+      [m("f_mezun"), t(KISI.mezuniyet)],
+      [m("f_dil"), t(KISI.diller)]
     ];
     if (YALE.goster && YALE.simdi) rows.splice(3, 0, [m("f_simdi"), m("f_simdi_v")]);
     $("#facts").innerHTML = rows.map(function(r){ return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join("");
+  }
+
+  /* ---------- Özgeçmiş ---------- */
+  function renderOzgecmis(){
+    $("#timeline").innerHTML = KARIYER.filter(function(k){ return !k.yale || YALE.goster; }).map(function(k){
+      var simdi = k.yale ? YALE.simdi : k.simdi;
+      return '<li' + (simdi ? ' class="simdi"' : "") + '>' +
+        '<span class="tl-yil">' + esc(k.yil) + '</span>' +
+        '<div class="tl-body"><h3>' + esc(t(k.baslik)) + '</h3><p>' + esc(t(k.yer)) + '</p>' +
+        (simdi ? '<span class="tl-tag">' + esc(m("oz_simdi")) + '</span>' : "") + '</div>' +
+      '</li>';
+    }).join("");
+    $("#certs").innerHTML = SERTIFIKA.map(function(s){
+      return '<li><b>' + esc(s.yil) + '</b><div><strong>' + esc(t(s.ad)) + '</strong><span>' + esc(t(s.kurum)) + '</span></div></li>';
+    }).join("");
   }
 
   /* ---------- Çalışma alanları ---------- */
@@ -882,14 +1053,16 @@ p{margin:0}
     $("#pubs").innerHTML = shown.length ? shown.map(function(p){
       var rep = p.yil === oncekiYil; oncekiYil = p.yil;
       var yazar = p.ilk ? '<b>' + esc(p.yazar) + '</b>' : esc(p.yazar);
+      var doiUrl = p.doi ? "https://doi.org/" + p.doi : "";
       var links = (p.ilk ? '<span class="badge">' + esc(m("pub_first")) + '</span>' : "") +
-        '<a href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener">DOI' + ico("external") + '</a>' +
+        (doiUrl ? '<a href="' + esc(doiUrl) + '" target="_blank" rel="noopener">DOI' + ico("external") + '</a>' : "") +
         (p.pmid ? '<a href="https://pubmed.ncbi.nlm.nih.gov/' + esc(p.pmid) + '/" target="_blank" rel="noopener">PubMed' + ico("external") + '</a>' : "");
+      var baslik = doiUrl ? '<a href="' + esc(doiUrl) + '" target="_blank" rel="noopener">' + esc(p.baslik) + '</a>' : esc(p.baslik);
       return '<li class="pub">' +
         '<div class="pub-year' + (rep ? " rep" : "") + '"' + (rep ? ' aria-hidden="true"' : "") + '>' + esc(p.yil) + '</div>' +
-        '<div><h3><a href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener">' + esc(p.baslik) + '</a></h3>' +
-        '<p class="pub-meta">' + yazar + ' ' + esc(m("pub_etal")) + ' · <em>' + esc(p.dergi) + '</em></p>' +
-        '<div class="pub-links">' + links + '</div></div>' +
+        '<div><h3>' + baslik + '</h3>' +
+        '<p class="pub-meta">' + yazar + ' ' + esc(m("pub_etal")) + (p.dergi ? ' · <em>' + esc(p.dergi) + '</em>' : "") + '</p>' +
+        (links ? '<div class="pub-links">' + links + '</div>' : "") + '</div>' +
       '</li>';
     }).join("") : '<li class="pub-empty">' + esc(m("pub_empty")) + '</li>';
 
@@ -901,8 +1074,41 @@ p{margin:0}
   }
 
   function renderPubHead(){
-    $("#pubSub").textContent = m("pub_sub", { n: SAYI.yayin, ilk: SAYI.ilkYil, son: SAYI.sonYil });
+    $("#pubSub").textContent = m("pub_sub", { n: SAYI.yayin, ilk: SAYI.ilkYil, son: SAYI.sonYil, kitap: SAYI.kitap, bildiri: SAYI.bildiri });
     $("#pubmedAll").href = PUBMED_ARAMA;
+    $("#nMakale").textContent = SAYI.yayin;
+    $("#nKitap").textContent = SAYI.kitap;
+    $("#nBildiri").textContent = SAYI.bildiri;
+  }
+
+  // Yıl yalnızca değiştiği satırda görünür (makale listesiyle aynı düzen)
+  function yilliListe(list, satir){
+    var onceki = null;
+    return list.map(function(x){
+      var rep = x.yil === onceki; onceki = x.yil;
+      return '<li class="pub"><div class="pub-year' + (rep ? " rep" : "") + '"' + (rep ? ' aria-hidden="true"' : "") + '>' + esc(x.yil) + '</div><div>' + satir(x) + '</div></li>';
+    }).join("");
+  }
+  function renderKitapBildiri(){
+    $("#kitaplar").innerHTML = yilliListe(KITAP, function(k){
+      return '<h3>' + esc(k.baslik) + '</h3>' +
+        '<p class="pub-meta">' + esc(m("kitap_in")) + ' <em>' + esc(k.kitap) + '</em></p>' +
+        '<p class="pub-meta">' + esc(m("kitap_ed")) + ' ' + esc(k.editor) + ' · ' + esc(k.yayinevi) + '</p>';
+    });
+    $("#bildiriler").innerHTML = yilliListe(BILDIRI, function(b){
+      var yazarlar = esc(b.yazarlar).replace(/Kantarcı S/g, "<b>Kantarcı S</b>");
+      return '<h3>' + esc(b.baslik) + '</h3><p class="pub-meta">' + yazarlar + ' · <em>' + esc(b.kongre) + '</em></p>';
+    });
+  }
+
+  function setTab(id, odak){
+    $$("#tabs [role=tab]").forEach(function(b){
+      var secili = b.id === "tab-" + id;
+      b.setAttribute("aria-selected", String(secili));
+      b.tabIndex = secili ? 0 : -1;
+      $("#" + b.getAttribute("aria-controls")).hidden = !secili;
+      if (secili && odak) b.focus();
+    });
   }
 
   function setAlan(id){
@@ -952,6 +1158,9 @@ p{margin:0}
       honorificPrefix: t(KISI.unvan),
       jobTitle: dil === "tr" ? "Kadın Hastalıkları ve Doğum Uzmanı, Doçent" : "Associate Professor of Obstetrics and Gynecology",
       knowsAbout: ALANLAR.map(function(a){ return t(a.baslik); }),
+      knowsLanguage: ["tr", "en"],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Dokuz Eylül Üniversitesi Tıp Fakültesi" },
+      image: KISI.foto ? new URL(KISI.foto, location.href).href : undefined,
       worksFor: {
         "@type": "Hospital",
         name: t(KISI.kurum),
@@ -970,9 +1179,11 @@ p{margin:0}
     renderBio();
     renderAlanlar();
     renderYale();
+    renderOzgecmis();
     renderPubHead();
     renderChips();
     renderYayinlar();
+    renderKitapBildiri();
     renderSSS();
     renderIletisim();
     renderJsonLd();
@@ -1001,10 +1212,23 @@ p{margin:0}
   });
   $("#areas").addEventListener("click", function(e){
     var b = e.target.closest(".area"); if (!b) return;
+    setTab("makale");
     setAlan(b.getAttribute("data-alan"));
     $("#yayinlar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   $("#pubSearch").addEventListener("input", function(e){ durum.q = e.target.value; renderYayinlar(); });
+
+  // Sekmeler (ok tuşlarıyla da gezilir)
+  var SEKMELER = ["makale", "kitap", "bildiri"];
+  $("#tabs").addEventListener("click", function(e){
+    var b = e.target.closest("[role=tab]"); if (b) setTab(b.id.replace("tab-", ""));
+  });
+  $("#tabs").addEventListener("keydown", function(e){
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var i = SEKMELER.indexOf(document.activeElement.id.replace("tab-", "")); if (i < 0) return;
+    setTab(SEKMELER[(i + (e.key === "ArrowRight" ? 1 : SEKMELER.length - 1)) % SEKMELER.length], true);
+    e.preventDefault();
+  });
   $("#pubMore").addEventListener("click", function(){ durum.hepsi = !durum.hepsi; renderYayinlar(); });
 
   // Mobil menü
@@ -1017,7 +1241,7 @@ p{margin:0}
   menuBtn.addEventListener("click", function(){ menu(mobileNav.hidden); });
   mobileNav.addEventListener("click", function(e){ if (e.target.closest("a")) menu(false); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !mobileNav.hidden){ menu(false); menuBtn.focus(); } });
-  matchMedia("(min-width:921px)").addEventListener("change", function(e){ if (e.matches) menu(false); });
+  matchMedia("(min-width:1081px)").addEventListener("change", function(e){ if (e.matches) menu(false); });
 
   // Kaydırınca başlık çizgisi
   var top = $("#top");
@@ -1039,7 +1263,7 @@ p{margin:0}
         navLinks.forEach(function(a){ a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id)); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["hakkinda", "alanlar", "yayinlar", "sss", "iletisim"].forEach(function(id){ spy.observe(document.getElementById(id)); });
+    ["hakkinda", "ozgecmis", "alanlar", "yayinlar", "sss", "iletisim"].forEach(function(id){ spy.observe(document.getElementById(id)); });
   } else {
     $$(".reveal").forEach(function(el){ el.classList.add("in"); });
   }
