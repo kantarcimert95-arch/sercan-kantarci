@@ -315,6 +315,10 @@ p{margin:0}
 .card-primary .btn-primary{background:var(--accent-contrast); color:var(--accent)}
 .card-primary .btn-ghost{border-color:color-mix(in srgb, var(--accent-contrast) 40%, transparent)}
 .card-primary .btn-ghost:hover{border-color:var(--accent-contrast)}
+.card-wide{margin-top:16px; display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:14px 22px}
+.card-wide h3{margin-bottom:4px}
+.card-wide .actions{margin:0; padding:0; justify-content:flex-end}
+@media (max-width:860px){ .card-wide{grid-template-columns:auto minmax(0, 1fr)} .card-wide .actions{grid-column:1 / -1; justify-content:flex-start} }
 .links{list-style:none; margin:0; padding:0}
 .links li + li{border-top:1px solid var(--line)}
 .links a{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; text-decoration:none; font-weight:600}
@@ -588,7 +592,8 @@ p{margin:0}
     mezuniyet: { tr: "Dokuz Eylül Üniversitesi Tıp Fakültesi, 2017", en: "Dokuz Eylül University Faculty of Medicine, 2017" },
     diller: { tr: "Türkçe (ana dil), İngilizce", en: "Turkish (native), English" },
     adres: "Güney Mah. 1140/1 Sok. No:1, 35180 Yenişehir, Konak / İzmir",
-    eposta: "",   // akademik iş birliği ve basın için (hasta için değil); boşsa gizli
+    eposta: "sercan.kntrc@gmail.com",        // akademik iş birliği ve basın için (hasta için değil); boşsa gizli
+    epostaYale: "sercan.kantarc@yale.edu",   // yalnızca YALE.simdi iken görünür
     foto: "images/sercan-kantarci.jpg"   // dikey portre; boşsa "SK" monogramı görünür
   };
 
@@ -691,7 +696,8 @@ p{margin:0}
                en: "Early surgical experience of new specialists, simulator-based laparoscopy training, learning curves and early postoperative outcomes." } }
   ];
 
-  // Hakemli yayınlar: Sercan'ın özgeçmişindeki 29 kayıt (2026-11-28), yeniden eskiye.
+  // Hakemli yayınlar: Sercan'ın özgeçmişindeki kayıtlar (2026-11-28), yeniden eskiye.
+  // CV'deki kongre özet kitabı (Aegean J Obstet Gynecol 2021) Mert'in kararıyla listede yok.
   // ilk: true → Sercan Kantarcı ilk yazar. yazar: ilk yazar. doi/pmid yoksa bağlantı çıkmaz.
   var YAYINLAR = [
     { yil: 2026, yazar: "Karabulut A", baslik: "Vulvar re-antisepsis and urinary tract infection after CO2 cystoscopy in laparoscopic hysterectomy", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.12428", pmid: "42682003", alan: ["pelvik", "laparoskopi"] },
@@ -721,8 +727,7 @@ p{margin:0}
     { yil: 2021, yazar: "Yıldırım Karaca S", baslik: "Comparison of transendometrial myomectomy versus conventional myomectomy in cesarean section", dergi: "Eur J Obstet Gynecol Reprod Biol", doi: "10.1016/j.ejogrb.2021.10.019", pmid: "34731639", alan: ["obstetri"] },
     { yil: 2021, yazar: "Kantarcı S", ilk: true, baslik: "Development and management of ovarian hyperstimulation syndrome in spontaneous singleton pregnancy", dergi: "Int J Reprod Contracept Obstet Gynecol", doi: "10.18203/2320-1770.ijrcog20213867", alan: ["obstetri"] },
     { yil: 2021, yazar: "Akpak YK", baslik: "Diagnosis and management of iatrogenic ureteral injury in total laparoscopic hysterectomy", dergi: "Int J Reprod Contracept Obstet Gynecol", doi: "10.18203/2320-1770.ijrcog20213886", alan: ["pelvik", "laparoskopi"] },
-    { yil: 2021, yazar: "Çelik SOGI", baslik: "Advanced stage cervical carcinoma diagnosed one year after pregnancy: the importance of cervical cancer screening", dergi: "Int J Sci Rep", doi: "10.18203/issn.2454-2156.intjscirep20213263", alan: ["onkoloji"] },
-    { yil: 2021, yazar: "Gölbaşı C", baslik: "International Congress of Hysterectomy in All Aspects: oral & poster presentations abstract book", dergi: "Aegean J Obstet Gynecol", alan: ["laparoskopi"] }
+    { yil: 2021, yazar: "Çelik SOGI", baslik: "Advanced stage cervical carcinoma diagnosed one year after pregnancy: the importance of cervical cancer screening", dergi: "Int J Sci Rep", doi: "10.18203/issn.2454-2156.intjscirep20213263", alan: ["onkoloji"] }
   ];
   var PUBMED_ARAMA = "https://pubmed.ncbi.nlm.nih.gov/?term=Kantarci+S%5BAuthor%5D+AND+%28Tepecik+OR+Izmir%29&sort=date";
 
@@ -1141,9 +1146,11 @@ p{margin:0}
         sosyal.map(function(s){ return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener me">' + ico(s.ico) + esc(s.ad) + '</a>'; }).join("") +
       '</div></div>';
     }
-    if (KISI.eposta){
-      html += '<div class="card" style="margin-top:16px"><span class="card-ico">' + ico("mail") + '</span><h3>' + esc(m("il_eposta_t")) + '</h3><p>' + esc(m("il_eposta_p")) + '</p>' +
-        '<div class="actions"><a class="btn btn-ghost" href="mailto:' + esc(KISI.eposta) + '">' + esc(KISI.eposta) + '</a></div></div>';
+    var epostalar = [KISI.eposta, YALE.goster && YALE.simdi ? KISI.epostaYale : ""].filter(Boolean);
+    if (epostalar.length){
+      html = '<div class="card card-wide"><span class="card-ico">' + ico("mail") + '</span>' +
+        '<div><h3>' + esc(m("il_eposta_t")) + '</h3><p>' + esc(m("il_eposta_p")) + '</p></div>' +
+        '<div class="actions">' + epostalar.map(function(e){ return '<a class="btn btn-ghost" href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }).join("") + '</div></div>' + html;
     }
     $("#extraContact").innerHTML = html;
   }

@@ -43,4 +43,4 @@ He works at a public hospital; the site is informational, not a private-practice
 
 ## Known placeholders
 
-See `MUSTERI.md` → Açık işler. In short: bio is rewritten from his CV's "Interest" text and the FAQ/area texts are drafts awaiting his approval; social links, ORCID and e-mail empty (hidden); two publications lack a DOI and one lacks a journal name; og:image meta not added yet.
+See `MUSTERI.md` → Açık işler. In short: bio is rewritten from his CV's "Interest" text and the FAQ/area texts are drafts awaiting his approval; social links and ORCID empty (hidden); FAQ awaiting his review; two publications lack a DOI and one lacks a journal name; og:image meta not added yet.
