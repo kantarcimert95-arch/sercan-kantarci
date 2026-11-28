@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Doç. Dr. Sercan Kantarcı · Kadın Hastalıkları ve Doğum</title>
-<meta name="description" content="Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. İleri laparoskopik cerrahi, ürojinekoloji, vNOTES ve robotik cerrahi; özgeçmiş, bilimsel yayınlar ve randevu bilgisi.">
+<meta name="description" content="Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. İleri laparoskopik cerrahi, vNOTES, robotik cerrahi, ürojinekoloji ve kozmetik jinekoloji; özgeçmiş, bilimsel yayınlar ve randevu bilgisi.">
 <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1418" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="profile">
@@ -146,7 +146,7 @@ p{margin:0}
 .stats dt{font-family:var(--f-display); font-size:clamp(2.2rem, 4vw, 2.9rem); line-height:1; letter-spacing:-.03em; font-weight:400}
 .stats dd{margin:8px 0 0; font-size:.86rem; line-height:1.4; color:var(--muted)}
 
-.portrait{margin:0; position:relative; justify-self:center; width:min(100%, 440px)}
+.portrait{margin:0; position:relative; justify-self:center; width:min(100%, 340px)}
 .frame{position:relative; aspect-ratio:4/5; border-radius:999px 999px 28px 28px; overflow:hidden; background:
   radial-gradient(90% 60% at 30% 18%, var(--accent-soft), transparent 70%),
   radial-gradient(70% 50% at 85% 90%, var(--warm-soft), transparent 70%),
@@ -166,7 +166,7 @@ p{margin:0}
 .now span{display:block; font-size:.84rem; color:var(--muted); line-height:1.4; margin-top:2px}
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr}
-  .portrait{width:min(100%, 380px); justify-self:start}
+  .portrait{width:min(72%, 270px); justify-self:start}
   .frame:not(.has-photo){aspect-ratio:1/1}
   .frame-cap{display:none}
   .now{position:relative; left:auto; bottom:auto; margin:-44px 18px 0; max-width:none}
@@ -227,17 +227,25 @@ p{margin:0}
 .area-foot .ico{transition:transform .25s ease}
 .area:hover .area-foot .ico{transform:translateX(4px)}
 
+.ops{margin-top:clamp(40px, 6vw, 64px); display:grid; gap:22px}
+.ops-head h3{font-family:var(--f-display); font-weight:450; font-size:clamp(1.5rem, 3vw, 1.9rem); letter-spacing:-.015em}
+.ops-head p{color:var(--muted); margin-top:6px; max-width:62ch}
+.ops-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:16px}
+.op-group{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:24px 26px}
+.op-group h4{margin:0 0 6px; display:flex; align-items:center; gap:12px; font-size:1.05rem; font-weight:700}
+.op-group h4 .area-ico{width:38px; height:38px; border-radius:11px; margin:0}
+.op-group h4 .area-ico .ico{width:20px; height:20px}
+.op-group ul{list-style:none; margin:0; padding:0}
+.op-group li{padding:13px 0; border-top:1px solid var(--line)}
+.op-group li:first-child{border-top:0}
+.op-group li strong{display:block; font-weight:650; line-height:1.4}
+.op-group li span{display:block; font-size:.92rem; color:var(--muted); line-height:1.5; margin-top:2px}
+
 /* ---------- Yale bandı ---------- */
 .band{--warm:#EBA283; background:var(--band); color:var(--band-ink); position:relative; overflow:hidden}   /* koyu zeminde açık kil rengi */
 .band h2 em{color:var(--band-ink); opacity:.92}
-.band-grid{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(32px, 6vw, 80px); align-items:center}
-.band p{color:var(--band-muted); font-size:1.1rem; line-height:1.75; margin-top:22px; max-width:52ch}
-.route{width:100%; height:auto; color:var(--band-ink)}
-.route .arc{stroke-dasharray:4 7; animation:dash 40s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-660}}
-.route text{font-family:var(--f-body); fill:var(--band-muted); font-size:13px; letter-spacing:.04em}
-.route .city{font-family:var(--f-display); fill:var(--band-ink); font-size:22px; font-style:italic; letter-spacing:0}
-@media (max-width:860px){ .band-grid{grid-template-columns:1fr} }
+.band.sec{padding:clamp(56px, 7vw, 88px) 0}
+.band p{color:var(--band-muted); font-size:1.1rem; line-height:1.75; margin-top:22px; max-width:64ch}
 
 /* ---------- Yayınlar ---------- */
 #yayinlar{background:var(--bg-2)}
@@ -350,7 +358,7 @@ p{margin:0}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1; transform:none; transition:none}
-  .now .dot::after,.route .arc{animation:none}
+  .now .dot::after{animation:none}
   .btn,.area,.area-foot .ico{transition:none}
 }
 </style>
@@ -458,28 +466,24 @@ p{margin:0}
         <p data-i18n="al_sub"></p>
       </div>
       <div class="areas reveal" id="areas"></div>
+      <div class="ops reveal">
+        <div class="ops-head">
+          <h3 data-i18n="ops_title">Uyguladığı ameliyatlar</h3>
+          <p data-i18n="ops_sub"></p>
+        </div>
+        <div class="ops-grid" id="ops"></div>
+      </div>
     </div>
   </section>
 
   <!-- Yale -->
   <section class="sec band" id="yale" hidden>
-    <div class="wrap band-grid">
+    <div class="wrap">
       <div class="reveal">
         <p class="eyebrow" data-i18n="yale_eyebrow">2026 · New Haven, ABD</p>
         <h2 data-i18n-html="yale_title"></h2>
         <p id="yaleText"></p>
       </div>
-      <svg class="route reveal" viewBox="0 0 600 250" role="img" aria-labelledby="routeTitle">
-        <title id="routeTitle">New Haven – İzmir</title>
-        <path class="arc" d="M80 170 Q300 -50 520 170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
-        <circle cx="80" cy="170" r="7" fill="var(--warm)"/>
-        <circle cx="80" cy="170" r="16" fill="none" stroke="var(--warm)" opacity=".45"/>
-        <circle cx="520" cy="170" r="7" fill="currentColor"/>
-        <text class="city" x="80" y="212" text-anchor="middle">New Haven</text>
-        <text class="city" x="520" y="212" text-anchor="middle">İzmir</text>
-        <text x="80" y="236" text-anchor="middle" id="coordNH">41.31° K · 72.93° B</text>
-        <text x="520" y="236" text-anchor="middle" id="coordIZ">38.42° K · 27.14° D</text>
-      </svg>
     </div>
   </section>
 
@@ -686,8 +690,8 @@ p{margin:0}
                en: "Hysterectomy and other gynecologic operations through small incisions; surgical safety, preventing complications and postoperative recovery." } },
     { id: "pelvik", ico: "layers",
       baslik: { tr: "Ürojinekoloji ve pelvik taban", en: "Urogynecology & pelvic floor" },
-      metin: { tr: "İdrar kaçırma, rahim ve mesane sarkması gibi pelvik taban sorunları; jinekolojik cerrahide idrar yolu yaralanmalarının önlenmesi ve erken tanısı.",
-               en: "Pelvic floor disorders such as urinary incontinence and prolapse; preventing and detecting urinary tract injury in gynecologic surgery." } },
+      metin: { tr: "İdrar kaçırma, rahim ve mesane sarkması gibi pelvik taban sorunlarının cerrahi tedavisi; jinekolojik cerrahide idrar yolu yaralanmalarının önlenmesi ve erken tanısı.",
+               en: "Surgical treatment of pelvic floor disorders such as urinary incontinence and prolapse; preventing and detecting urinary tract injury in gynecologic surgery." } },
     { id: "obstetri", ico: "heart",
       baslik: { tr: "Gebelik ve riskli gebelik", en: "Pregnancy & high-risk pregnancy" },
       metin: { tr: "İleri anne yaşı, erken membran rüptürü, fetal ventrikülomegali, preeklampsi ve sezaryen sonrası iyileşme üzerine klinik araştırmalar.",
@@ -700,6 +704,30 @@ p{margin:0}
       baslik: { tr: "Cerrahi eğitim ve sonuçlar", en: "Surgical training & outcomes" },
       metin: { tr: "Yeni uzmanların ilk ameliyat deneyimleri, simülatörle laparoskopi eğitimi, tekniklerin öğrenme eğrisi ve ameliyat sonrası erken dönem sonuçları.",
                en: "Early surgical experience of new specialists, simulator-based laparoscopy training, learning curves and early postoperative outcomes." } }
+  ];
+
+  // Uyguladığı ameliyatlar (Sercan'ın panel isteği, 2026-11-28). Yalnızca ne olduklarını anlatır; sonuç vaadi yok.
+  var AMELIYATLAR = [
+    { ico: "layers", grup: { tr: "Ürojinekoloji", en: "Urogynecology" },
+      liste: [
+        { ad: { tr: "İdrar kaçırma için askı ameliyatları (TOT, TVT)", en: "Sling surgery for stress urinary incontinence (TOT, TVT)" },
+          not: { tr: "Öksürme, hapşırma ya da efor sırasında idrar kaçırmanın cerrahi tedavisi.", en: "Surgical treatment of leakage on coughing, sneezing or exertion." } },
+        { ad: { tr: "Laparoskopik sarkma ameliyatları", en: "Laparoscopic prolapse surgery" },
+          not: { tr: "Rahim ve vajina sarkmasında laparoskopik lateral süspansiyon ve sakrokolpopeksi / sakrohisteropeksi.", en: "Laparoscopic lateral suspension and sacrocolpopexy / sacrohysteropexy for uterine and vaginal prolapse." } },
+        { ad: { tr: "vNOTES ile sarkma cerrahisi", en: "Prolapse surgery with vNOTES" },
+          not: { tr: "Karında kesi olmadan, vajinal yoldan endoskopik askı yöntemi.", en: "Endoscopic suspension through the vagina, with no abdominal incisions." } },
+        { ad: { tr: "Vajinal onarım ameliyatları", en: "Vaginal repair surgery" },
+          not: { tr: "Mesane ve bağırsak sarkmasında ön ve arka vajinal duvar onarımı (kolporafi), vajinal histerektomi.", en: "Anterior and posterior vaginal wall repair (colporrhaphy) and vaginal hysterectomy." } }
+      ] },
+    { ico: "spark", grup: { tr: "Fonksiyonel ve kozmetik jinekoloji", en: "Functional & cosmetic gynecology" },
+      liste: [
+        { ad: { tr: "Labioplasti", en: "Labiaplasty" },
+          not: { tr: "İç dudaklardaki (labia minora) büyüklük ya da asimetrinin cerrahi olarak düzeltilmesi.", en: "Surgical correction of enlarged or asymmetric labia minora." } },
+        { ad: { tr: "Vajinoplasti", en: "Vaginoplasty" },
+          not: { tr: "Doğum ya da yaşla ortaya çıkan vajinal gevşekliğin cerrahi onarımı.", en: "Surgical repair of vaginal laxity after childbirth or with age." } },
+        { ad: { tr: "Perineoplasti", en: "Perineoplasty" },
+          not: { tr: "Vajina girişi ile anüs arasındaki dokunun (perine) onarımı; doğum sonrası yırtık ve gevşekliklerde.", en: "Repair of the perineum, the tissue between the vaginal opening and the anus, after childbirth tears or laxity." } }
+      ] }
   ];
 
   // Hakemli yayınlar: Sercan'ın özgeçmişi (2026-11-28) + CV'de olmayıp onaylanan 8 makale (PubMed/DergiPark), yeniden eskiye.
@@ -813,8 +841,8 @@ p{margin:0}
     nav_sss:       { tr: "Bilgi köşesi", en: "FAQ" },
     nav_iletisim:  { tr: "İletişim", en: "Contact" },
     menu:          { tr: "Menü", en: "Menu" },
-    hero_lede:     { tr: "İzmir Tepecik Eğitim ve Araştırma Hastanesi'nde kadın hastalıkları ve doğum uzmanı. İleri laparoskopik cerrahi, ürojinekoloji, vNOTES ve robotik cerrahi üzerine çalışıyor; kanıta dayalı tıbbı herkesin anlayacağı bir dille paylaşmayı önemsiyor.",
-                     en: "Obstetrician-gynecologist at İzmir Tepecik Training and Research Hospital, working on advanced laparoscopic surgery, urogynecology, vNOTES and robotic surgery, and committed to sharing evidence-based medicine in plain language." },
+    hero_lede:     { tr: "İzmir Tepecik Eğitim ve Araştırma Hastanesi'nde kadın hastalıkları ve doğum uzmanı. İleri laparoskopik cerrahi, vNOTES ve robotik cerrahinin yanı sıra ürojinekolojik ve kozmetik jinekolojik ameliyatlar yapıyor; kanıta dayalı tıbbı herkesin anlayacağı bir dille paylaşmayı önemsiyor.",
+                     en: "Obstetrician-gynecologist at İzmir Tepecik Training and Research Hospital. He performs advanced laparoscopic, vNOTES and robotic surgery as well as urogynecologic and cosmetic gynecologic procedures, and is committed to sharing evidence-based medicine in plain language." },
     cta_yayin:     { tr: "Yayınları incele", en: "Explore publications" },
     cta_randevu:   { tr: "Randevu bilgisi", en: "Appointments" },
     stat_yayin:    { tr: "hakemli yayın", en: "peer-reviewed publications" },
@@ -842,10 +870,10 @@ p{margin:0}
     al_title:      { tr: "Klinik ve akademik <em>odak</em>", en: "Clinical and academic <em>focus</em>" },
     al_sub:        { tr: "Yayınlarından derlenen başlıca alanlar. Bir alana dokunun, o alandaki makaleleri görün.", en: "The main areas, drawn from his publications. Tap an area to see the related papers." },
     al_count:      { tr: "{n} yayın", en: "{n} papers", en1: "1 paper" },
+    ops_title:     { tr: "Uyguladığı ameliyatlar", en: "Procedures he performs" },
+    ops_sub:       { tr: "Ürojinekoloji ile fonksiyonel ve kozmetik jinekoloji alanında yaptığı ameliyatlar. Hangi yöntemin uygun olduğu muayene ve değerlendirme sonrası birlikte belirlenir.", en: "Urogynecologic and functional / cosmetic gynecologic procedures. The right approach is decided together after examination and assessment." },
     yale_eyebrow:  { tr: "2026–2027 · New Haven, ABD", en: "2026–2027 · New Haven, USA" },
     yale_title:    { tr: "Yale Tıp Fakültesi'nde <em>misafir dönem</em>", en: "Visiting period at <em>Yale</em>" },
-    coord_nh:      { tr: "41.31° K · 72.93° B", en: "41.31° N · 72.93° W" },
-    coord_iz:      { tr: "38.42° K · 27.14° D", en: "38.42° N · 27.14° E" },
     pub_eyebrow:   { tr: "Yayınlar", en: "Publications" },
     pub_title:     { tr: "Bilimsel <em>çalışmalar</em>", en: "Scientific <em>work</em>" },
     pub_sub:       { tr: "{n} hakemli yayın ({ilk}–{son}), {kitap} kitap bölümü ve {bildiri} sözlü bildiri. Başlığa tıklayınca makalenin yayımlandığı sayfa açılır.", en: "{n} peer-reviewed publications ({ilk}–{son}), {kitap} book chapters and {bildiri} oral presentations. Click a title to open the article at the publisher." },
@@ -882,8 +910,8 @@ p{margin:0}
     footer_note:   { tr: "Bu site genel bilgilendirme amaçlıdır; muayene, tanı ve tedavinin yerine geçmez.", en: "This website is for general information only and is not a substitute for examination, diagnosis or treatment." },
     footer_upd:    { tr: "Son güncelleme", en: "Last updated" },
     doc_title:     { tr: "Doç. Dr. Sercan Kantarcı · Kadın Hastalıkları ve Doğum", en: "Assoc. Prof. Sercan Kantarcı, MD · Obstetrics & Gynecology" },
-    doc_desc:      { tr: "Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. İleri laparoskopik cerrahi, ürojinekoloji, vNOTES ve robotik cerrahi; özgeçmiş, bilimsel yayınlar ve randevu bilgisi.",
-                     en: "Assoc. Prof. Sercan Kantarcı, Department of Obstetrics and Gynecology, İzmir Tepecik Training and Research Hospital. Advanced laparoscopic surgery, urogynecology, vNOTES and robotic surgery; CV, publications and appointment information." }
+    doc_desc:      { tr: "Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. İleri laparoskopik cerrahi, vNOTES, robotik cerrahi, ürojinekoloji ve kozmetik jinekoloji; özgeçmiş, bilimsel yayınlar ve randevu bilgisi.",
+                     en: "Assoc. Prof. Sercan Kantarcı, Department of Obstetrics and Gynecology, İzmir Tepecik Training and Research Hospital. Advanced laparoscopic, vNOTES and robotic surgery, urogynecology and cosmetic gynecology; CV, publications and appointment information." }
   };
   /* =========================================== */
 
@@ -906,6 +934,7 @@ p{margin:0}
     heart:    '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
     layers:   '<path d="M12 4 3.5 8.5 12 13l8.5-4.5z"/><path d="M3.5 12.5 12 17l8.5-4.5"/><path d="M3.5 16.5 12 21l8.5-4.5"/>',
     micro:    '<path d="M10 3.5h3.5v8H10z"/><path d="M11.75 11.5V14M5 20.5h14M15.5 9.5a5.5 5.5 0 0 1 0 11M7.5 17h6"/>',
+    spark:    '<path d="M12 3.5c.9 4 4.5 7.6 8.5 8.5-4 .9-7.6 4.5-8.5 8.5-.9-4-4.5-7.6-8.5-8.5 4-.9 7.6-4.5 8.5-8.5z"/>',
     cap:      '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11M21.5 9v5"/>',
     instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/>',
     youtube:  '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.3 5 2.7-5 2.7z"/>',
@@ -969,8 +998,6 @@ p{margin:0}
     $$("[data-k]").forEach(function(el){ el.textContent = k[el.getAttribute("data-k")]; });
     $("#pubSearch").placeholder = m("pub_search");
     $("#pubSearch").setAttribute("aria-label", m("pub_search"));
-    $("#coordNH").textContent = m("coord_nh");
-    $("#coordIZ").textContent = m("coord_iz");
     $("#menuBtn").setAttribute("aria-label", m("menu"));
     $$(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === dil)); });
     $("#guncelleme").textContent = t(GUNCELLEME);
@@ -1039,6 +1066,14 @@ p{margin:0}
         '<p>' + esc(t(a.metin)) + '</p>' +
         '<span class="area-foot"><span>' + esc(m("al_count", { n: alanAdet(a.id) })) + '</span>' + ico("arrow") + '</span>' +
       '</button>';
+    }).join("");
+  }
+
+  function renderAmeliyatlar(){
+    $("#ops").innerHTML = AMELIYATLAR.map(function(g){
+      return '<div class="op-group"><h4><span class="area-ico">' + ico(g.ico) + '</span>' + esc(t(g.grup)) + '</h4><ul>' +
+        g.liste.map(function(o){ return '<li><strong>' + esc(t(o.ad)) + '</strong><span>' + esc(t(o.not)) + '</span></li>'; }).join("") +
+      '</ul></div>';
     }).join("");
   }
 
@@ -1199,6 +1234,7 @@ p{margin:0}
     renderHero();
     renderBio();
     renderAlanlar();
+    renderAmeliyatlar();
     renderYale();
     renderOzgecmis();
     renderPubHead();
