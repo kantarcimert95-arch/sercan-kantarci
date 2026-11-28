@@ -3,93 +3,496 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Doç. Dr. Sercan Kantarcı</title>
-<meta name="description" content="Doç. Dr. Sercan Kantarcı — kısa açıklama buraya.">
+<title>Doç. Dr. Sercan Kantarcı · Kadın Hastalıkları ve Doğum</title>
+<meta name="description" content="Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. Laparoskopik, vNOTES ve robotik jinekolojik cerrahi, bilimsel yayınlar ve randevu bilgisi.">
+<meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1418" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Doç. Dr. Sercan Kantarcı · Kadın Hastalıkları ve Doğum">
+<meta property="og:description" content="İzmir Tepecik Eğitim ve Araştırma Hastanesi. Laparoskopik, vNOTES ve robotik jinekolojik cerrahi; bilimsel yayınlar ve randevu bilgisi.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231D5A6B'/%3E%3Ctext x='16' y='21.6' font-family='Georgia,serif' font-size='15' font-style='italic' fill='%23F6F3EE' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400..700&display=swap">
 <style>
 /* ---------- Tokens ---------- */
 :root{
-  --bg:#F4F3EF;
+  --bg:#F6F3EE;
+  --bg-2:#EEE8DF;
   --surface:#FFFFFF;
-  --ink:#16181D;
-  --muted:#5A606C;
-  --line:#DAD9D2;
-  --accent:#1D4E9E;        /* marka rengi: müşteriye göre değiştir */
+  --ink:#15222A;
+  --muted:#55636B;
+  --line:#DED6CB;
+  --accent:#1D5A6B;          /* ana renk (petrol mavisi) */
+  --accent-ink:#164857;
+  --accent-soft:#DFEBEE;
   --accent-contrast:#FFFFFF;
+  --warm:#A0492C;            /* ikincil vurgu (kil rengi), küçük ayrıntılarda */
+  --warm-soft:#F3E2D8;
+  --band:#13303A;            /* Yale bandı, iki temada da koyu */
+  --band-ink:#EAF1F2;
+  --band-muted:#A9C1C7;
+  --shadow:0 1px 2px rgba(21,34,42,.06), 0 18px 40px -18px rgba(21,34,42,.28);
 
-  --f-body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --gutter:clamp(16px, 4vw, 40px);
-  --maxw:1080px;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --gutter:clamp(18px, 4vw, 40px);
+  --maxw:1180px;
+  --r:20px;
+  --header-h:68px;
 }
 /* Koyu tema iki yerde tanımlı: bir token değişirse ikisini de güncelle. */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#101318; --surface:#181C24; --ink:#ECEDE8; --muted:#A4AAB6; --line:#2C3240;
-    --accent:#86AEF2; --accent-contrast:#101318;
+    --bg:#0C1418; --bg-2:#111C21; --surface:#152229; --ink:#E8EEF0; --muted:#9DB0B7; --line:#22333B;
+    --accent:#86C9D8; --accent-ink:#A9DCE7; --accent-soft:#173139; --accent-contrast:#06242C;
+    --warm:#EBA283; --warm-soft:#33231D;
+    --band:#10262E; --band-ink:#EAF1F2; --band-muted:#9DB9C0;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -18px rgba(0,0,0,.7);
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#101318; --surface:#181C24; --ink:#ECEDE8; --muted:#A4AAB6; --line:#2C3240;
-  --accent:#86AEF2; --accent-contrast:#101318;
+  --bg:#0C1418; --bg-2:#111C21; --surface:#152229; --ink:#E8EEF0; --muted:#9DB0B7; --line:#22333B;
+  --accent:#86C9D8; --accent-ink:#A9DCE7; --accent-soft:#173139; --accent-contrast:#06242C;
+  --warm:#EBA283; --warm-soft:#33231D;
+  --band:#10262E; --band-ink:#EAF1F2; --band-muted:#9DB9C0;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -18px rgba(0,0,0,.7);
 }
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0; background:var(--bg); color:var(--ink); font:400 1.0625rem/1.6 var(--f-body); -webkit-font-smoothing:antialiased}
-img{max-width:100%; height:auto}
-a{color:var(--accent); text-underline-offset:3px}
-h1,h2,h3{line-height:1.1; margin:0; text-wrap:balance; letter-spacing:-.02em}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 12px); -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--ink); font:400 1.0625rem/1.65 var(--f-body); -webkit-font-smoothing:antialiased; overflow-x:hidden}
+img,svg{display:block; max-width:100%}
+a{color:inherit}
+button{font:inherit; color:inherit}
+h1,h2,h3{margin:0; text-wrap:balance}
+h1,h2{font-family:var(--f-display); font-weight:400; letter-spacing:-.02em; font-variation-settings:"opsz" 144}
+h1 em,h2 em{font-style:italic; color:var(--accent)}
+h2{font-size:clamp(2.1rem, 4.6vw, 3.4rem); line-height:1.05}
+h3{font-size:1.125rem; font-weight:650; letter-spacing:-.01em; line-height:1.3}
+p{margin:0}
 .wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--gutter)}
-section{padding:clamp(48px, 8vw, 96px) 0; border-top:1px solid var(--line)}
+.ico{width:1.25em; height:1.25em; flex:none}
+:where(span[data-ico]){display:inline-flex; flex:none}   /* flex içinde ikon büzülmesin */
+.skip{position:absolute; left:-999px; top:8px; z-index:100; background:var(--ink); color:var(--bg); padding:10px 14px; border-radius:10px}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
+
+.eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--warm); margin-bottom:18px}
+.eyebrow::before{content:""; width:22px; height:1px; background:currentColor}
+.sec{padding:clamp(72px, 10vw, 128px) 0}
+.sec-head{display:grid; gap:18px; margin-bottom:clamp(36px, 5vw, 56px); max-width:760px}
+.sec-head p{color:var(--muted); font-size:1.075rem; max-width:58ch}
+
+.btn{display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; font-weight:650; font-size:.98rem; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .2s ease, background .2s ease, border-color .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent); color:var(--accent-contrast)}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-ghost{border-color:var(--line); background:transparent}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn .ico{width:1.1em; height:1.1em}
+
+/* ---------- Header ---------- */
+.top{position:sticky; top:0; z-index:50; height:var(--header-h); display:flex; align-items:center; background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px); border-bottom:1px solid transparent; transition:border-color .25s ease}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex; align-items:center; gap:16px; width:100%}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; min-width:0}
+.mark{width:36px; height:36px; border-radius:11px; background:var(--accent); color:var(--accent-contrast); display:grid; place-items:center; font:italic 400 1rem/1 var(--f-display); flex:none; letter-spacing:-.02em}
+.brand-text{display:grid; line-height:1.15; min-width:0}
+.brand-text small{font-size:.66rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.brand-text strong{font-family:var(--f-display); font-weight:500; font-size:1.06rem; letter-spacing:-.01em; white-space:nowrap}
+.nav{display:flex; gap:4px; margin-left:auto}
+.nav a{padding:8px 12px; border-radius:999px; text-decoration:none; font-size:.92rem; font-weight:550; color:var(--muted); transition:color .2s, background .2s}
+.nav a:hover{color:var(--ink); background:var(--bg-2)}
+.nav a[aria-current="true"]{color:var(--ink); background:var(--bg-2)}
+.lang{display:flex; padding:3px; border:1px solid var(--line); border-radius:999px; flex:none}
+.lang button{border:0; background:transparent; padding:5px 10px; border-radius:999px; font-size:.78rem; font-weight:700; letter-spacing:.06em; cursor:pointer; color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+.menu-btn{display:none; width:42px; height:42px; border-radius:999px; border:1px solid var(--line); background:transparent; place-items:center; cursor:pointer; flex:none}
+.mobile-nav{position:fixed; inset:var(--header-h) 0 auto 0; z-index:49; background:var(--bg); border-bottom:1px solid var(--line); padding:12px var(--gutter) 24px; display:grid; gap:2px; box-shadow:var(--shadow)}
+.mobile-nav a{padding:14px 4px; text-decoration:none; font-family:var(--f-display); font-size:1.4rem; border-bottom:1px solid var(--line)}
+.mobile-nav a:last-child{border-bottom:0}
+@media (max-width:920px){
+  .nav{display:none}
+  .lang{margin-left:auto}
+  .menu-btn{display:grid}
+}
 
 /* ---------- Hero ---------- */
-.hero{padding:clamp(64px, 12vw, 140px) 0; border-top:0}
-.hero h1{font-size:clamp(2.4rem, 7vw, 4.4rem); font-weight:700}
-.hero p{color:var(--muted); font-size:1.2rem; max-width:34ch; margin:16px 0 28px}
-.btn{display:inline-block; background:var(--accent); color:var(--accent-contrast); padding:14px 22px; border-radius:10px; font-weight:600; text-decoration:none}
+.hero{padding:clamp(40px, 7vw, 96px) 0 clamp(64px, 9vw, 120px); position:relative}
+.hero-grid{display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, .85fr); gap:clamp(40px, 6vw, 88px); align-items:center}
+.hero h1{display:grid; gap:10px}
+.h1-unvan{font-family:var(--f-body); font-size:clamp(.95rem, 1.6vw, 1.05rem); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+.h1-ad{font-size:clamp(3rem, 8.4vw, 6.1rem); line-height:.95; letter-spacing:-.035em; font-weight:350}
+.lede{margin-top:26px; font-size:clamp(1.1rem, 1.7vw, 1.25rem); line-height:1.6; color:var(--muted); max-width:46ch}
+.cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:32px}
+.stats{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0; margin:48px 0 0; padding-top:28px; border-top:1px solid var(--line); max-width:560px}
+.stats > div{padding-right:16px}
+.stats > div + div{padding-left:18px; border-left:1px solid var(--line)}
+.stats dt{font-family:var(--f-display); font-size:clamp(2.2rem, 4vw, 2.9rem); line-height:1; letter-spacing:-.03em; font-weight:400}
+.stats dd{margin:8px 0 0; font-size:.86rem; line-height:1.4; color:var(--muted)}
 
-/* ---------- Hizmetler ---------- */
-.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); margin-top:28px}
-.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px}
-.card h3{font-size:1.2rem; margin-bottom:6px}
-.card p{margin:0; color:var(--muted)}
+.portrait{margin:0; position:relative; justify-self:center; width:min(100%, 440px)}
+.frame{position:relative; aspect-ratio:4/5; border-radius:999px 999px 28px 28px; overflow:hidden; background:
+  radial-gradient(90% 60% at 30% 18%, var(--accent-soft), transparent 70%),
+  radial-gradient(70% 50% at 85% 90%, var(--warm-soft), transparent 70%),
+  linear-gradient(170deg, var(--bg-2), var(--surface)); border:1px solid var(--line)}
+.frame img{width:100%; height:100%; object-fit:cover}
+.frame .rings{position:absolute; inset:0; width:100%; height:100%; color:var(--accent); opacity:.22}
+.monogram{position:absolute; inset:0; display:grid; place-items:center; font:italic 300 clamp(6rem, 15vw, 9.5rem)/1 var(--f-display); letter-spacing:-.06em; color:var(--accent); font-variation-settings:"opsz" 144}
+.frame-cap{position:absolute; left:0; right:0; bottom:22px; text-align:center; font-size:.7rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--muted)}
+.now{position:absolute; left:-28px; bottom:56px; display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 18px 14px 16px; box-shadow:var(--shadow); max-width:270px}
+.now .dot{width:10px; height:10px; border-radius:50%; background:var(--warm); margin-top:6px; flex:none; position:relative}
+.now .dot::after{content:""; position:absolute; inset:-5px; border-radius:50%; border:2px solid var(--warm); opacity:0; animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6); opacity:.7} 100%{transform:scale(1.6); opacity:0}}
+.now small{display:block; font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--warm)}
+.now strong{display:block; font-family:var(--f-display); font-weight:500; font-size:1.12rem; line-height:1.25; margin-top:2px}
+.now span{display:block; font-size:.84rem; color:var(--muted); line-height:1.4; margin-top:2px}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .portrait{width:min(100%, 380px); justify-self:start}
+  .frame{aspect-ratio:1/1}
+  .frame-cap{display:none}
+  .now{position:relative; left:auto; bottom:auto; margin:-44px 18px 0; max-width:none}
+}
+@media (max-width:520px){
+  .stats dd{font-size:.8rem}
+  .stats > div + div{padding-left:12px}
+  .stats > div{padding-right:10px}
+}
 
-footer{padding:32px 0; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line)}
+/* ---------- Hakkında ---------- */
+.about{display:grid; grid-template-columns:minmax(0, 1.3fr) minmax(0, .9fr); gap:clamp(36px, 6vw, 88px); align-items:start}
+.bio{display:grid; gap:20px; font-size:1.1rem; line-height:1.75}
+.bio p:first-child::first-letter{font-family:var(--f-display); float:left; font-size:3.6em; line-height:.85; padding:6px 10px 0 0; color:var(--accent)}
+.facts{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:8px 26px; box-shadow:var(--shadow)}
+.facts h3{font-size:.76rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding:18px 0 6px}
+.facts dl{margin:0}
+.facts dl > div{display:grid; gap:2px; padding:15px 0; border-top:1px solid var(--line)}
+.facts dt{font-size:.8rem; color:var(--muted)}
+.facts dd{margin:0; font-weight:600; line-height:1.45}
+@media (max-width:860px){ .about{grid-template-columns:1fr} }
+
+/* ---------- Çalışma alanları ---------- */
+#alanlar{background:var(--bg-2)}
+.areas{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:16px}
+.area{position:relative; display:flex; flex-direction:column; gap:12px; text-align:left; padding:28px 26px 24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); cursor:pointer; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.area:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}
+.area-ico{width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); margin-bottom:6px}
+.area-ico .ico{width:24px; height:24px}
+.area h3{font-family:var(--f-display); font-weight:450; font-size:1.42rem; letter-spacing:-.015em}
+.area p{color:var(--muted); font-size:.98rem; line-height:1.6}
+.area-foot{margin-top:auto; padding-top:14px; display:flex; align-items:center; justify-content:space-between; font-size:.86rem; font-weight:650; color:var(--accent)}
+.area-foot .ico{transition:transform .25s ease}
+.area:hover .area-foot .ico{transform:translateX(4px)}
+
+/* ---------- Yale bandı ---------- */
+.band{--warm:#EBA283; background:var(--band); color:var(--band-ink); position:relative; overflow:hidden}   /* koyu zeminde açık kil rengi */
+.band h2 em{color:var(--band-ink); opacity:.92}
+.band-grid{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(32px, 6vw, 80px); align-items:center}
+.band p{color:var(--band-muted); font-size:1.1rem; line-height:1.75; margin-top:22px; max-width:52ch}
+.route{width:100%; height:auto; color:var(--band-ink)}
+.route .arc{stroke-dasharray:4 7; animation:dash 40s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-660}}
+.route text{font-family:var(--f-body); fill:var(--band-muted); font-size:13px; letter-spacing:.04em}
+.route .city{font-family:var(--f-display); fill:var(--band-ink); font-size:22px; font-style:italic; letter-spacing:0}
+@media (max-width:860px){ .band-grid{grid-template-columns:1fr} }
+
+/* ---------- Yayınlar ---------- */
+.pub-tools{display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between; margin-bottom:12px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{border:1px solid var(--line); background:var(--surface); padding:8px 14px; border-radius:999px; font-size:.86rem; font-weight:600; cursor:pointer; color:var(--muted); transition:all .2s ease}
+.chip:hover{color:var(--ink); border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.chip span{opacity:.6; margin-left:4px; font-weight:500}
+.search{display:flex; align-items:center; gap:10px; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:0 16px; height:44px; width:min(100%, 320px); color:var(--muted)}
+.search:focus-within{border-color:var(--accent)}
+.search input{border:0; outline:0; background:transparent; font:inherit; font-size:.95rem; color:var(--ink); width:100%; min-width:0}
+.pubs{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.pub{display:grid; grid-template-columns:84px minmax(0, 1fr); gap:20px; padding:24px 0; border-bottom:1px solid var(--line)}
+.pub-year{font-family:var(--f-display); font-size:1.5rem; line-height:1.2; color:var(--accent); letter-spacing:-.02em}
+.pub-year.rep{visibility:hidden}
+.pub h3{font-weight:600; font-size:1.06rem; line-height:1.45}
+.pub h3 a{text-decoration:none; background:linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat; transition:background-size .3s ease}
+.pub h3 a:hover{background-size:100% 1px}
+.pub-meta{margin-top:6px; font-size:.92rem; color:var(--muted)}
+.pub-meta em{font-style:italic}
+.pub-meta b{color:var(--ink); font-weight:650}
+.pub-links{display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-top:10px; font-size:.84rem}
+.badge{display:inline-flex; align-items:center; padding:3px 10px; border-radius:999px; background:var(--warm-soft); color:var(--warm); font-weight:700; font-size:.74rem; letter-spacing:.04em}
+.pub-links a{display:inline-flex; align-items:center; gap:4px; color:var(--accent); font-weight:650; text-decoration:none}
+.pub-links a:hover{text-decoration:underline; text-underline-offset:3px}
+.pub-links .ico{width:.95em; height:.95em}
+.pub-empty{padding:32px 0; color:var(--muted)}
+.pub-foot{display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; justify-content:space-between; margin-top:28px}
+.pub-foot p{font-size:.88rem; color:var(--muted)}
+.pub-foot a{color:var(--accent); font-weight:650}
+@media (max-width:620px){
+  .pub{grid-template-columns:1fr; gap:6px; padding:20px 0}
+  .pub-year{font-size:1.15rem}
+  .pub-year.rep{display:none}
+  .search{width:100%}
+}
+
+/* ---------- SSS ---------- */
+#sss{background:var(--bg-2)}
+.faq-grid{display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:clamp(32px, 6vw, 80px); align-items:start}
+.faq-grid .sec-head{margin-bottom:0; position:sticky; top:calc(var(--header-h) + 32px)}
+.faq{display:grid; gap:12px}
+.faq details{background:var(--surface); border:1px solid var(--line); border-radius:16px; transition:border-color .2s}
+.faq details[open]{border-color:color-mix(in srgb, var(--accent) 40%, var(--line))}
+.faq summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 22px; font-weight:650; font-size:1.04rem; line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ico{color:var(--accent); transition:transform .25s ease}
+.faq details[open] summary .ico{transform:rotate(45deg)}
+.faq .ans{padding:0 22px 22px; color:var(--muted); line-height:1.7}
+@media (max-width:860px){
+  .faq-grid{grid-template-columns:1fr}
+  .faq-grid .sec-head{position:static}
+}
+
+/* ---------- İletişim ---------- */
+.contact{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:28px 26px; display:flex; flex-direction:column; gap:14px}
+.card-ico{width:44px; height:44px; border-radius:13px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent)}
+.card h3{font-family:var(--f-display); font-weight:450; font-size:1.36rem}
+.card p{color:var(--muted); font-size:.98rem; line-height:1.6}
+.card p strong{color:var(--ink); font-weight:650}
+.card .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:8px}
+.card .btn{padding:11px 18px; font-size:.92rem}
+.card-primary{background:var(--accent); border-color:var(--accent); color:var(--accent-contrast)}
+.card-primary .card-ico{background:color-mix(in srgb, var(--accent-contrast) 16%, transparent); color:var(--accent-contrast)}
+.card-primary p{color:color-mix(in srgb, var(--accent-contrast) 82%, transparent)}
+.card-primary .btn-primary{background:var(--accent-contrast); color:var(--accent)}
+.card-primary .btn-ghost{border-color:color-mix(in srgb, var(--accent-contrast) 40%, transparent)}
+.card-primary .btn-ghost:hover{border-color:var(--accent-contrast)}
+.links{list-style:none; margin:0; padding:0}
+.links li + li{border-top:1px solid var(--line)}
+.links a{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; text-decoration:none; font-weight:600}
+.links a span{font-size:.82rem; font-weight:500; color:var(--muted)}
+.links a:hover{color:var(--accent)}
+.social{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+.social a{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--line); border-radius:999px; text-decoration:none; font-weight:600; font-size:.92rem; background:var(--surface)}
+.social a:hover{border-color:var(--ink)}
+.notice{display:flex; gap:12px; align-items:flex-start; margin-top:28px; padding:18px 20px; border-radius:16px; background:var(--warm-soft); color:var(--ink); font-size:.95rem; line-height:1.6}
+.notice .ico{color:var(--warm); margin-top:2px}
+@media (max-width:980px){ .contact{grid-template-columns:1fr 1fr} .contact .card-primary{grid-column:1 / -1} }
+@media (max-width:620px){ .contact{grid-template-columns:1fr} }
+
+/* ---------- Footer ---------- */
+.foot{padding:48px 0 calc(40px + env(safe-area-inset-bottom)); border-top:1px solid var(--line)}
+.foot-grid{display:flex; flex-wrap:wrap; gap:20px 40px; align-items:flex-start; justify-content:space-between}
+.foot p{font-size:.86rem; color:var(--muted); max-width:62ch; line-height:1.6}
+.foot .brand{margin-bottom:14px}
+
+/* ---------- Görünme animasyonu ---------- */
+.js .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1; transform:none; transition:none}
+  .now .dot::after,.route .arc{animation:none}
+  .btn,.area,.area-foot .ico{transition:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#icerik" data-i18n="skip">İçeriğe geç</a>
 
-<header class="hero">
+<header class="top" id="top">
   <div class="wrap">
-    <h1>Doç. Dr. Sercan Kantarcı</h1>
-    <p id="slogan"></p>
-    <a class="btn" id="wa" href="#">WhatsApp'tan yaz</a>
+    <a class="brand" href="#icerik" aria-label="Doç. Dr. Sercan Kantarcı">
+      <span class="mark" aria-hidden="true">SK</span>
+      <span class="brand-text"><small data-k="unvan">Doç. Dr.</small><strong data-k="tamAd">Sercan Kantarcı</strong></span>
+    </a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="#hakkinda" data-i18n="nav_hakkinda">Hakkında</a>
+      <a href="#alanlar" data-i18n="nav_alanlar">Çalışma alanları</a>
+      <a href="#yayinlar" data-i18n="nav_yayinlar">Yayınlar</a>
+      <a href="#sss" data-i18n="nav_sss">Bilgi köşesi</a>
+      <a href="#iletisim" data-i18n="nav_iletisim">İletişim</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" data-ico="menu"><span class="sr" hidden>Menü</span></button>
   </div>
 </header>
+<nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobil menü">
+  <a href="#hakkinda" data-i18n="nav_hakkinda">Hakkında</a>
+  <a href="#alanlar" data-i18n="nav_alanlar">Çalışma alanları</a>
+  <a href="#yayinlar" data-i18n="nav_yayinlar">Yayınlar</a>
+  <a href="#sss" data-i18n="nav_sss">Bilgi köşesi</a>
+  <a href="#iletisim" data-i18n="nav_iletisim">İletişim</a>
+</nav>
 
-<main>
-  <section id="hizmetler">
-    <div class="wrap">
-      <h2>Neler yapıyoruz?</h2>
-      <div class="grid" id="services"></div>
+<main id="icerik">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text reveal">
+        <p class="eyebrow" data-k="brans">Kadın Hastalıkları ve Doğum</p>
+        <h1>
+          <span class="h1-unvan" data-k="unvan">Doç. Dr.</span>
+          <span class="h1-ad">Sercan <em>Kantarcı</em></span>
+        </h1>
+        <p class="lede" data-i18n="hero_lede"></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#yayinlar"><span data-i18n="cta_yayin">Yayınları incele</span><span data-ico="arrow"></span></a>
+          <a class="btn btn-ghost" href="#iletisim" data-i18n="cta_randevu">Randevu bilgisi</a>
+        </div>
+        <dl class="stats" id="stats"></dl>
+      </div>
+      <figure class="portrait reveal">
+        <div class="frame" id="frame"></div>
+        <figcaption class="now" id="now" hidden>
+          <span class="dot" aria-hidden="true"></span>
+          <span><small data-i18n="now_label">Şu anda</small><strong data-i18n="now_title">Yale Üniversitesi</strong><span data-i18n="now_sub"></span></span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="iletisim">
+  <!-- Hakkında -->
+  <section class="sec" id="hakkinda">
+    <div class="wrap about">
+      <div class="reveal">
+        <div class="sec-head">
+          <p class="eyebrow" data-i18n="hk_eyebrow">Hakkında</p>
+          <h2 data-i18n-html="hk_title"></h2>
+        </div>
+        <div class="bio" id="bio"></div>
+      </div>
+      <aside class="facts reveal">
+        <h3 data-i18n="facts_title">Kısa bilgiler</h3>
+        <dl id="facts"></dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Çalışma alanları -->
+  <section class="sec" id="alanlar">
     <div class="wrap">
-      <h2>İletişim</h2>
-      <p id="contact"></p>
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="al_eyebrow">Çalışma alanları</p>
+        <h2 data-i18n-html="al_title"></h2>
+        <p data-i18n="al_sub"></p>
+      </div>
+      <div class="areas reveal" id="areas"></div>
+    </div>
+  </section>
+
+  <!-- Yale -->
+  <section class="sec band" id="yale" hidden>
+    <div class="wrap band-grid">
+      <div class="reveal">
+        <p class="eyebrow" data-i18n="yale_eyebrow">2026 · New Haven, ABD</p>
+        <h2 data-i18n-html="yale_title"></h2>
+        <p id="yaleText"></p>
+      </div>
+      <svg class="route reveal" viewBox="0 0 600 250" role="img" aria-labelledby="routeTitle">
+        <title id="routeTitle">New Haven – İzmir</title>
+        <path class="arc" d="M80 170 Q300 -50 520 170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+        <circle cx="80" cy="170" r="7" fill="var(--warm)"/>
+        <circle cx="80" cy="170" r="16" fill="none" stroke="var(--warm)" opacity=".45"/>
+        <circle cx="520" cy="170" r="7" fill="currentColor"/>
+        <text class="city" x="80" y="212" text-anchor="middle">New Haven</text>
+        <text class="city" x="520" y="212" text-anchor="middle">İzmir</text>
+        <text x="80" y="236" text-anchor="middle" id="coordNH">41.31° K · 72.93° B</text>
+        <text x="520" y="236" text-anchor="middle" id="coordIZ">38.42° K · 27.14° D</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Yayınlar -->
+  <section class="sec" id="yayinlar">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="pub_eyebrow">Yayınlar</p>
+        <h2 data-i18n-html="pub_title"></h2>
+        <p id="pubSub"></p>
+      </div>
+      <div class="pub-tools">
+        <div class="chips" id="chips" role="group" aria-label="Filtre"></div>
+        <label class="search"><span data-ico="search"></span><input type="search" id="pubSearch" autocomplete="off"></label>
+      </div>
+      <ol class="pubs" id="pubs" reversed></ol>
+      <div class="pub-foot">
+        <button class="btn btn-ghost" type="button" id="pubMore" hidden></button>
+        <p><span data-i18n="pub_note"></span> <a id="pubmedAll" target="_blank" rel="noopener" data-i18n="pub_pubmed_all"></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section class="sec" id="sss">
+    <div class="wrap faq-grid">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="sss_eyebrow">Bilgi köşesi</p>
+        <h2 data-i18n-html="sss_title"></h2>
+        <p data-i18n="sss_sub"></p>
+      </div>
+      <div class="faq reveal" id="faq"></div>
+    </div>
+  </section>
+
+  <!-- İletişim -->
+  <section class="sec" id="iletisim">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="il_eyebrow">İletişim</p>
+        <h2 data-i18n-html="il_title"></h2>
+      </div>
+      <div class="contact reveal">
+        <article class="card card-primary">
+          <span class="card-ico" data-ico="calendar"></span>
+          <h3 data-i18n="il_randevu_t">Muayene randevusu</h3>
+          <p data-i18n="il_randevu_p"></p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener"><span data-i18n="il_mhrs">MHRS</span><span data-ico="external"></span></a>
+            <a class="btn btn-ghost" href="tel:182"><span data-ico="phone"></span><span data-i18n="il_182">ALO 182</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="card-ico" data-ico="pin"></span>
+          <h3 data-i18n="il_hastane_t">Hastane</h3>
+          <p><strong data-k="kurum"></strong><br><span data-k="klinik"></span><br><span data-k="adres"></span></p>
+          <div class="actions">
+            <a class="btn btn-ghost" id="mapLink" target="_blank" rel="noopener"><span data-ico="route"></span><span data-i18n="il_yol">Yol tarifi</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="card-ico" data-ico="book"></span>
+          <h3 data-i18n="il_profil_t">Akademik profiller</h3>
+          <ul class="links" id="profiles"></ul>
+        </article>
+      </div>
+      <div id="extraContact" class="reveal"></div>
+      <p class="notice reveal"><span data-ico="info"></span><span data-i18n="il_uyari"></span></p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">© <span id="yil"></span> Doç. Dr. Sercan Kantarcı</div>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#icerik">
+        <span class="mark" aria-hidden="true">SK</span>
+        <span class="brand-text"><small data-k="unvan">Doç. Dr.</small><strong data-k="tamAd">Sercan Kantarcı</strong></span>
+      </a>
+      <p data-i18n="footer_note"></p>
+    </div>
+    <p>© <span id="yil"></span> <span data-k="tamAd">Sercan Kantarcı</span><br><span data-i18n="footer_upd"></span>: <span id="guncelleme"></span></p>
+  </div>
 </footer>
 
 <script>
@@ -97,35 +500,549 @@ footer{padding:32px 0; color:var(--muted); font-size:.9rem; border-top:1px solid
   "use strict";
 
   /* ================= AYARLAR ================= */
-  /* Müşteriye ait düzenlenebilir her şey burada; HTML'e elle yazma. */
-  var WHATSAPP_NO = "905000000000";          // ülke koduyla, boşluksuz (ÖRNEK)
-  var SLOGAN = "Tek cümlelik tanıtım buraya.";
-  var ADRES = "Mahalle, İlçe / İl";
-  var SERVICES = [
-    { title: "Hizmet 1", text: "Kısa açıklama." },
-    { title: "Hizmet 2", text: "Kısa açıklama." },
-    { title: "Hizmet 3", text: "Kısa açıklama." }
+  /* Siteye ait düzenlenebilir her şey burada; HTML'e elle yazma.
+     İki dilli alanlar { tr: "...", en: "..." } biçiminde. Boş bırakılan alanlar sitede gizlenir. */
+
+  var KISI = {
+    ad: "Sercan",
+    soyad: "Kantarcı",
+    unvan: { tr: "Doç. Dr.", en: "Assoc. Prof." },
+    unvanUzun: { tr: "Doçent Doktor", en: "Associate Professor" },
+    brans: { tr: "Kadın Hastalıkları ve Doğum", en: "Obstetrics & Gynecology" },
+    kurum: { tr: "SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi", en: "University of Health Sciences, İzmir Tepecik Training and Research Hospital" },
+    klinik: { tr: "Kadın Hastalıkları ve Doğum Kliniği", en: "Department of Obstetrics and Gynecology" },
+    adres: "Güney Mah. 1140/1 Sok. No:1, 35180 Yenişehir, Konak / İzmir",
+    eposta: "",   // akademik iş birliği ve basın için (hasta için değil); boşsa gizli
+    foto: ""      // örn. "images/sercan-kantarci.jpg" (dikey, 4:5); boşsa "SK" monogramı görünür
+  };
+
+  // Yale görevi. simdi: true iken hero'daki "Şu anda" kartı ve ilgili cümleler görünür.
+  // Dönüşte false yap: bant geçmiş zamanlı metne geçer, kart gizlenir.
+  var YALE = {
+    goster: true,
+    simdi: true,
+    metinSimdi: {
+      tr: "Doç. Dr. Sercan Kantarcı, üç aylık bir araştırma görevi için ABD'de, Yale Üniversitesi'nde bulunuyor. Görevin ardından İzmir Tepecik Eğitim ve Araştırma Hastanesi'ndeki klinik çalışmalarına dönecek.",
+      en: "Assoc. Prof. Sercan Kantarcı is currently in the United States for a three-month research appointment at Yale University. Afterwards he will return to his clinical work at İzmir Tepecik Training and Research Hospital."
+    },
+    metinGecmis: {
+      tr: "Doç. Dr. Sercan Kantarcı, 2026'da üç aylık bir araştırma görevi için ABD'de, Yale Üniversitesi'nde bulundu.",
+      en: "In 2026, Assoc. Prof. Sercan Kantarcı spent three months in the United States on a research appointment at Yale University."
+    }
+  };
+
+  var HAKKINDA = [
+    {
+      tr: "Doç. Dr. Sercan Kantarcı, Sağlık Bilimleri Üniversitesi İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği'nde görev yapıyor. Klinik çalışmalarının ve araştırmalarının merkezinde minimal invaziv (kapalı) jinekolojik cerrahi var: laparoskopik histerektomi, vNOTES (karında kesi olmadan, vajinal yoldan yapılan endoskopik cerrahi) ve robotik cerrahi.",
+      en: "Assoc. Prof. Sercan Kantarcı is an obstetrician-gynecologist at the Department of Obstetrics and Gynecology, University of Health Sciences İzmir Tepecik Training and Research Hospital, Türkiye. His clinical work and research centre on minimally invasive gynecologic surgery: laparoscopic hysterectomy, vNOTES (vaginal natural orifice transluminal endoscopic surgery) and robotic surgery."
+    },
+    {
+      tr: "Gebelik ve doğum alanında sezaryen sonrası iyileşme, ileri anne yaşında gebelik, adölesan gebelikler ve gebelik diyabeti üzerine çalıştı. Ameliyat güvenliği ve genç cerrahların eğitimi, çalışmalarında sık dönen konular arasında. {ilkYil} yılından bu yana ulusal ve uluslararası dergilerde yayımlanan {yayin} bilimsel makalede yazar olarak yer aldı.",
+      en: "In obstetrics, he has studied recovery after cesarean section, pregnancy at advanced maternal age, adolescent pregnancy and gestational diabetes. Surgical safety and the training of young surgeons are recurring themes in his work. Since {ilkYil} he has co-authored {yayin} scientific articles in national and international journals."
+    }
   ];
+
+  // Çalışma alanları. id, YAYINLAR[].alan ile eşleşir; kart tıklanınca yayınlar o alana göre süzülür.
+  var ALANLAR = [
+    { id: "vnotes", ico: "target",
+      baslik: { tr: "vNOTES", en: "vNOTES" },
+      metin: { tr: "Karında kesi olmadan, vajinal yoldan yapılan endoskopik cerrahi. Histerektomi ve sarkma ameliyatlarında klasik laparoskopi ve robotik cerrahiyle karşılaştırmalı çalışmalar.",
+               en: "Endoscopic surgery through the vagina, with no abdominal incisions. Comparative studies against conventional laparoscopy and robotic surgery for hysterectomy and prolapse." } },
+    { id: "laparoskopi", ico: "scope",
+      baslik: { tr: "Laparoskopik ve robotik cerrahi", en: "Laparoscopic & robotic surgery" },
+      metin: { tr: "Küçük kesilerle yapılan histerektomi ve miyom ameliyatları; idrar yolu yaralanmalarının erken tanısı, ameliyat sonrası ağrı ve iyileşme gibi güvenlik konuları.",
+               en: "Hysterectomy and fibroid surgery through small incisions, with a focus on safety: early detection of urinary tract injury, postoperative pain and recovery." } },
+    { id: "obstetri", ico: "heart",
+      baslik: { tr: "Gebelik ve doğum", en: "Pregnancy & birth" },
+      metin: { tr: "Sezaryen sonrası iyileşme, ileri anne yaşı, adölesan gebelik, gebelik diyabeti ve preeklampsi üzerine klinik araştırmalar.",
+               en: "Clinical research on recovery after cesarean section, advanced maternal age, adolescent pregnancy, gestational diabetes and preeclampsia." } },
+    { id: "pelvik", ico: "layers",
+      baslik: { tr: "Pelvik taban", en: "Pelvic floor" },
+      metin: { tr: "Rahim ve mesane sarkması (pelvik organ prolapsusu) cerrahisi ve stres tipi idrar kaçırmanın görüntülemeyle değerlendirilmesi.",
+               en: "Surgery for pelvic organ prolapse and imaging assessment of stress urinary incontinence." } },
+    { id: "serviks", ico: "micro",
+      baslik: { tr: "Rahim ağzı ve yumurtalık", en: "Cervix & ovary" },
+      metin: { tr: "Rahim ağzı ön kanser lezyonlarının (CIN) tedavi sonrası takibi ve yumurtalık tümörlerinde biyobelirteç araştırmaları.",
+               en: "Follow-up of cervical precancerous lesions (CIN) after treatment, and biomarker research in ovarian tumours." } },
+    { id: "egitim", ico: "cap",
+      baslik: { tr: "Cerrahi eğitim", en: "Surgical training" },
+      metin: { tr: "Genç uzmanların ilk ameliyat deneyimleri, laparoskopi simülatörleriyle eğitim ve yeni tekniklerin öğrenme eğrisi.",
+               en: "Early surgical experience of new specialists, simulator-based laparoscopy training and learning curves of new techniques." } }
+  ];
+
+  // Yayınlar: PubMed ("Kantarci S" + İzmir/Tepecik) ve DergiPark profilinden, 2026-11-28.
+  // ilk: true → Sercan Kantarcı ilk yazar. yazar: ilk yazar (soyadı + baş harf). pmid yoksa yalnızca DOI bağlantısı çıkar.
+  var YAYINLAR = [
+    { yil: 2026, yazar: "Purut YE", baslik: "Same margin, different lesion: margin subtype, glandular involvement, and endocervical curettage status as predictors of residual CIN2+ at repeat loop electrosurgical excision procedure: An 11-year retrospective cohort study", dergi: "Rev Assoc Med Bras", doi: "10.1590/1806-9282.20261101", pmid: "43017952", alan: ["serviks"] },
+    { yil: 2026, yazar: "Dağlı U", baslik: "Origin-level uterine artery ligation in laparoscopic hysterectomy for intraligamentary myoma", dergi: "JSLS", doi: "10.4293/JSLS.2026.00090", pmid: "42910060", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Sarıkaya S", baslik: "vNOTES versus laparoscopic lateral suspension for advanced pelvic organ prolapse: A single-center, single-surgeon retrospective cohort study", dergi: "J Clin Med", doi: "10.3390/jcm15187250", pmid: "42796022", alan: ["vnotes", "pelvik", "laparoskopi"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Vulvar re-antisepsis and urinary tract infection after CO2 cystoscopy in laparoscopic hysterectomy", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.12428", pmid: "42682003", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Bölükbaşı M", baslik: "Does prior cesarean section increase the risk of periumbilical adhesions in total laparoscopic hysterectomy?", dergi: "Wideochir Inne Tech Maloinwazyjne", doi: "10.20452/wiitm.2026.18035", pmid: "42582906", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Emergency gynecologic surgery outcomes during working and off-hours", dergi: "JSLS", doi: "10.4293/JSLS.2026.00052", pmid: "42559505", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Küçükatalay Ö", baslik: "Impact of intraperitoneal drain placement on postoperative pain after total laparoscopic hysterectomy", dergi: "JSLS", doi: "10.4293/JSLS.2026.00012", pmid: "42016898", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Thiol-disulfide homeostasis in ovarian cancer: comparative analysis with benign neoplasia and healthy women", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.55257", pmid: "41982146", alan: ["serviks"] },
+    { yil: 2026, yazar: "Arkan K", baslik: "Revisiting maternal adiposity: subcutaneous fat thickness as a robust predictor of insulin requirement in gestational diabetes mellitus", dergi: "Ginekol Pol", doi: "10.5603/gpl.107816", pmid: "41879368", alan: ["obstetri"] },
+    { yil: 2026, yazar: "Ata C", baslik: "Comparison of elastography score and strain ratio values according to the presence of stress urinary incontinence in transperineal elastography", dergi: "Front Med (Lausanne)", doi: "10.3389/fmed.2026.1753479", pmid: "41816672", alan: ["pelvik"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Risk factors for complicated tubo-ovarian abscess surgery", dergi: "JSLS", doi: "10.4293/JSLS.2025.00131", pmid: "41716563", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Kantarcı S", ilk: true, baslik: "Role of postoperative renal ultrasound in identifying ureteral injury despite normal intraoperative jet flow", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.32784", pmid: "41700013", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Delayed motherhood: Birth outcomes at extremely advanced maternal age: A retrospective cohort study", dergi: "Medicine (Baltimore)", doi: "10.1097/MD.0000000000047017", pmid: "41559997", alan: ["obstetri"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Comparative clinical outcomes of V-NOTES and total laparoscopic hysterectomy: A one-year retrospective cohort study at a tertiary center", dergi: "Jinekoloji-Obstetrik ve Neonatoloji Tıp Dergisi", doi: "10.38136/jgon.1913993", alan: ["vnotes", "laparoskopi"] },
+    { yil: 2026, yazar: "Uçar İ", baslik: "Perinatal outcomes in adolescent pregnancies: A retrospective cohort study", dergi: "Ege Tıp Dergisi", doi: "10.19161/etd.1865019", alan: ["obstetri"] },
+    { yil: 2026, yazar: "Kantarcı S", ilk: true, baslik: "The impact of parietal peritoneal closure on postoperative recovery following cesarean section: A prospective observational study", dergi: "Ege Tıp Dergisi", doi: "10.19161/etd.1772256", alan: ["obstetri"] },
+    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Minimally invasive hysterectomy approaches: Comparative learning curves and perioperative outcomes of robotic versus V-NOTES techniques", dergi: "J Clin Med", doi: "10.3390/jcm14248743", pmid: "41464645", alan: ["vnotes", "laparoskopi", "egitim"] },
+    { yil: 2025, yazar: "İnan AH", baslik: "Efficiency and diagnostic utility of CO2 cystoscopy after laparoscopic gynecologic surgery", dergi: "JSLS", doi: "10.4293/JSLS.2025.00094", pmid: "41334492", alan: ["laparoskopi"] },
+    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Early emergency visits after laparoscopic hysterectomy: Risk factors and prevention", dergi: "JSLS", doi: "10.4293/JSLS.2025.00066", pmid: "40917156", alan: ["laparoskopi"] },
+    { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Early surgical practice in obstetrics and gynecology specialization: Insights from the first 18 months", dergi: "Medicine (Baltimore)", doi: "10.1097/MD.0000000000043241", pmid: "40629580", alan: ["egitim"] },
+    { yil: 2025, yazar: "İnan AH", baslik: "Effective use of laparoscopic simulators in gynecological training", dergi: "JSLS", doi: "10.4293/JSLS.2025.00017", pmid: "40342607", alan: ["egitim", "laparoskopi"] },
+    { yil: 2023, yazar: "Kantarcı S", ilk: true, baslik: "Analysis of hysterectomy trends in the last 5 years at a tertiary center", dergi: "Gynecol Minim Invasive Ther", doi: "10.4103/gmit.gmit_30_22", pmid: "37807992", alan: ["laparoskopi"] },
+    { yil: 2023, yazar: "Karadaş B", baslik: "Comparison of relaxant effects of nifedipine and NS11021 on isolated umbilical arteries of healthy and preeclamptic pregnant women", dergi: "Eur J Obstet Gynecol Reprod Biol", doi: "10.1016/j.ejogrb.2022.12.009", pmid: "36508854", alan: ["obstetri"] },
+    { yil: 2023, yazar: "Yıldırım Karaca S", baslik: "Prediction model for residual high-grade cervical intraepithelial lesions", dergi: "Minerva Obstet Gynecol", doi: "10.23736/S2724-606X.22.04991-0", pmid: "35107237", alan: ["serviks"] },
+    { yil: 2023, yazar: "Özer M", baslik: "Evaluation of the effect of SARS-CoV-2 infection during pregnancy on fetal Doppler ultrasound parameters: A prospective study", dergi: "Medical Records", doi: "10.37990/medr.1345373", alan: ["obstetri"] },
+    { yil: 2023, yazar: "Özer M", baslik: "Evaluation of first trimester uterine artery resistance, placental volume and pregnancy outcomes in patients who had COVID-19 before pregnancy", dergi: "Jinekoloji-Obstetrik ve Neonatoloji Tıp Dergisi", doi: "10.38136/jgon.1345235", alan: ["obstetri"] },
+    { yil: 2021, yazar: "Yıldırım Karaca S", baslik: "Comparison of transendometrial myomectomy versus conventional myomectomy in cesarean section", dergi: "Eur J Obstet Gynecol Reprod Biol", doi: "10.1016/j.ejogrb.2021.10.019", pmid: "34731639", alan: ["obstetri"] }
+  ];
+  var PUBMED_ARAMA = "https://pubmed.ncbi.nlm.nih.gov/?term=Kantarci+S%5BAuthor%5D+AND+%28Tepecik+OR+Izmir%29&sort=date";
+
+  var PROFILLER = [
+    { ad: "PubMed", not: { tr: "Uluslararası makaleler", en: "International articles" }, url: PUBMED_ARAMA },
+    { ad: "DergiPark", not: { tr: "Türkiye'deki dergiler", en: "Turkish journals" }, url: "https://dergipark.org.tr/tr/pub/@sercankantarci" },
+    { ad: "ResearchGate", not: { tr: "Araştırma profili", en: "Research profile" }, url: "https://www.researchgate.net/scientific-contributions/Sercan-Kantarci-2200004583" },
+    { ad: "ORCID", not: { tr: "Araştırmacı kimliği", en: "Researcher ID" }, url: "" }   // ORCID numarası gelince doldur
+  ];
+
+  // Sosyal medya: url boşsa gizli. Hepsi boşsa bölüm hiç görünmez.
+  var SOSYAL = [
+    { ad: "Instagram", ico: "instagram", url: "" },
+    { ad: "YouTube",   ico: "youtube",   url: "" },
+    { ad: "LinkedIn",  ico: "linkedin",  url: "" },
+    { ad: "X",         ico: "x",         url: "" },
+    { ad: "TikTok",    ico: "tiktok",    url: "" }
+  ];
+
+  // Bilgi köşesi. ekYale: yalnızca YALE.simdi iken cevabın sonuna eklenir.
+  var SSS = [
+    { s: { tr: "vNOTES nedir?", en: "What is vNOTES?" },
+      c: { tr: "vNOTES (vajinal doğal açıklıktan endoskopik cerrahi), ameliyatın karın duvarında kesi yapılmadan, vajina yoluyla kamera ve özel aletlerle yapıldığı bir kapalı cerrahi yöntemidir. Rahim alınması (histerektomi), yumurtalık ve tüp ameliyatları ile bazı sarkma ameliyatlarında kullanılabilir. Her hasta için uygun değildir; uygunluk muayene ve değerlendirme sonrası belirlenir.",
+           en: "vNOTES (vaginal natural orifice transluminal endoscopic surgery) is a minimally invasive technique in which surgery is performed through the vagina with a camera and specialised instruments, without incisions on the abdominal wall. It can be used for hysterectomy, ovarian and tubal surgery and some prolapse procedures. It is not suitable for every patient; suitability is decided after examination." } },
+    { s: { tr: "Laparoskopik (kapalı) ameliyatın açık ameliyattan farkı nedir?", en: "How does laparoscopic surgery differ from open surgery?" },
+      c: { tr: "Laparoskopide karın duvarına açılan birkaç küçük kesiden kamera ve ince aletlerle girilir. Uygun hastalarda açık ameliyata göre genellikle daha az ağrı, daha kısa hastanede kalış ve günlük hayata daha hızlı dönüş sağlanabilir. Hangi yöntemin uygun olduğu hastalığa ve kişinin durumuna göre belirlenir.",
+           en: "In laparoscopy, a camera and fine instruments are introduced through a few small incisions in the abdominal wall. For suitable patients it usually means less pain, a shorter hospital stay and a quicker return to daily life than open surgery. The right approach depends on the condition and on the individual patient." } },
+    { s: { tr: "Robotik cerrahide ameliyatı robot mu yapar?", en: "Does the robot perform robotic surgery?" },
+      c: { tr: "Hayır, ameliyatı her zaman cerrah yapar. Robotik sistem, cerrahın el hareketlerini vücut içindeki ince aletlere aktaran ve büyütülmüş, üç boyutlu görüntü sağlayan bir araçtır. Laparoskopi gibi küçük kesilerle uygulanır.",
+           en: "No, the surgeon always performs the operation. The robotic system translates the surgeon's hand movements to fine instruments inside the body and provides a magnified, three-dimensional view. Like laparoscopy, it is done through small incisions." } },
+    { s: { tr: "Muayene randevusu nasıl alınır?", en: "How can I book an appointment?" },
+      c: { tr: "Doç. Dr. Sercan Kantarcı, bir kamu hastanesi olan SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi'nde çalışmaktadır. Randevular Merkezi Hekim Randevu Sistemi (MHRS) üzerinden alınır: mhrs.gov.tr, MHRS mobil uygulaması ya da ALO 182.",
+           en: "Assoc. Prof. Kantarcı works at a public hospital, University of Health Sciences İzmir Tepecik Training and Research Hospital. Appointments are made through Türkiye's Central Physician Appointment System (MHRS): mhrs.gov.tr, the MHRS mobile app, or by calling 182 within Türkiye." },
+      ekYale: { tr: "Yurt dışındaki araştırma görevi sürerken randevu açık olmayabilir.", en: "While he is abroad for research, appointments may not be available." } },
+    { s: { tr: "Bu siteden ya da sosyal medyadan tıbbi soru sorabilir miyim?", en: "Can I ask medical questions through this site or social media?" },
+      c: { tr: "Bu site ve sosyal medya hesapları genel bilgilendirme amaçlıdır. Muayene edilmeden tanı konulamaz ve kişiye özel tedavi önerilemez; bu nedenle mesajla tıbbi danışmanlık verilmez. Şikâyetiniz varsa bir kadın hastalıkları ve doğum uzmanına muayene olun, acil durumda 112'yi arayın.",
+           en: "This site and the social media accounts are for general information. A diagnosis cannot be made, nor treatment recommended, without an examination, so no medical advice is given by message. If you have symptoms, see an obstetrician-gynecologist; in an emergency call 112 in Türkiye or your local emergency number." } }
+  ];
+
+  var GUNCELLEME = { tr: "Kasım 2026", en: "November 2026" };
+
+  // Sabit arayüz metinleri. *_title alanları <em> içerebilir (güvenilir, elle yazılmış metin).
+  var METIN = {
+    skip:          { tr: "İçeriğe geç", en: "Skip to content" },
+    nav_hakkinda:  { tr: "Hakkında", en: "About" },
+    nav_alanlar:   { tr: "Çalışma alanları", en: "Focus areas" },
+    nav_yayinlar:  { tr: "Yayınlar", en: "Publications" },
+    nav_sss:       { tr: "Bilgi köşesi", en: "FAQ" },
+    nav_iletisim:  { tr: "İletişim", en: "Contact" },
+    menu:          { tr: "Menü", en: "Menu" },
+    hero_lede:     { tr: "İzmir Tepecik Eğitim ve Araştırma Hastanesi'nde kadın hastalıkları ve doğum uzmanı. Laparoskopik, vNOTES ve robotik jinekolojik cerrahi üzerine çalışıyor; kanıta dayalı tıbbı herkesin anlayacağı bir dille paylaşmayı önemsiyor.",
+                     en: "Obstetrician-gynecologist at İzmir Tepecik Training and Research Hospital, working on laparoscopic, vNOTES and robotic gynecologic surgery, and committed to sharing evidence-based medicine in plain language." },
+    cta_yayin:     { tr: "Yayınları incele", en: "Explore publications" },
+    cta_randevu:   { tr: "Randevu bilgisi", en: "Appointments" },
+    stat_yayin:    { tr: "bilimsel yayın", en: "scientific publications" },
+    stat_ilk:      { tr: "ilk yazarlı makale", en: "first-author papers" },
+    stat_yil:      { tr: "{yil} yılında yayımlanan makale", en: "papers published in {yil}" },
+    now_label:     { tr: "Şu anda", en: "Currently" },
+    now_title:     { tr: "Yale Üniversitesi", en: "Yale University" },
+    now_sub:       { tr: "New Haven, ABD · Araştırma görevi", en: "New Haven, USA · Research appointment" },
+    frame_cap:     { tr: "İzmir · New Haven", en: "İzmir · New Haven" },
+    hk_eyebrow:    { tr: "Hakkında", en: "About" },
+    hk_title:      { tr: "Kapalı ameliyat, <em>açık</em> anlatım.", en: "Minimally invasive surgery, <em>openly</em> explained." },
+    facts_title:   { tr: "Kısa bilgiler", en: "At a glance" },
+    f_unvan:       { tr: "Unvan", en: "Title" },
+    f_brans:       { tr: "Uzmanlık", en: "Specialty" },
+    f_kurum:       { tr: "Kurum", en: "Institution" },
+    f_simdi:       { tr: "Şu anda", en: "Currently" },
+    f_simdi_v:     { tr: "Yale Üniversitesi, New Haven (ABD) · araştırma görevi", en: "Yale University, New Haven (USA) · research appointment" },
+    f_odak:        { tr: "Odak", en: "Focus" },
+    f_odak_v:      { tr: "Minimal invaziv jinekolojik cerrahi", en: "Minimally invasive gynecologic surgery" },
+    al_eyebrow:    { tr: "Çalışma alanları", en: "Focus areas" },
+    al_title:      { tr: "Klinik ve akademik <em>odak</em>", en: "Clinical and academic <em>focus</em>" },
+    al_sub:        { tr: "Yayınlarından derlenen başlıca alanlar. Bir alana dokunun, o alandaki makaleleri görün.", en: "The main areas, drawn from his publications. Tap an area to see the related papers." },
+    al_count:      { tr: "{n} yayın", en: "{n} papers", en1: "1 paper" },
+    yale_eyebrow:  { tr: "2026 · New Haven, ABD", en: "2026 · New Haven, USA" },
+    yale_title:    { tr: "Yale Üniversitesi'nde <em>araştırma</em>", en: "<em>Research</em> at Yale University" },
+    coord_nh:      { tr: "41.31° K · 72.93° B", en: "41.31° N · 72.93° W" },
+    coord_iz:      { tr: "38.42° K · 27.14° D", en: "38.42° N · 27.14° E" },
+    pub_eyebrow:   { tr: "Yayınlar", en: "Publications" },
+    pub_title:     { tr: "Bilimsel <em>çalışmalar</em>", en: "Scientific <em>work</em>" },
+    pub_sub:       { tr: "{n} makale, {ilk}–{son}. Başlığa tıklayınca makalenin yayımlandığı sayfa açılır.", en: "{n} articles, {ilk}–{son}. Click a title to open the article at the publisher." },
+    pub_all:       { tr: "Tümü", en: "All" },
+    pub_first:     { tr: "İlk yazar", en: "First author" },
+    pub_search:    { tr: "Ara: konu, dergi, yazar", en: "Search topic, journal, author" },
+    pub_empty:     { tr: "Bu filtreye uyan yayın yok.", en: "No publications match this filter." },
+    pub_more:      { tr: "Tümünü göster ({n})", en: "Show all ({n})" },
+    pub_less:      { tr: "Daha az göster", en: "Show fewer" },
+    pub_etal:      { tr: "ve ark.", en: "et al." },
+    pub_note:      { tr: "Liste PubMed ve DergiPark kayıtlarından derlenmiştir.", en: "Compiled from PubMed and DergiPark records." },
+    pub_pubmed_all:{ tr: "PubMed'de tümünü gör", en: "View all on PubMed" },
+    sss_eyebrow:   { tr: "Bilgi köşesi", en: "Patient information" },
+    sss_title:     { tr: "Sık sorulan <em>sorular</em>", en: "Frequently asked <em>questions</em>" },
+    sss_sub:       { tr: "Genel bilgilendirme amaçlıdır. Her hastanın durumu farklıdır; tedavi kararı muayene sonrası hekiminizle birlikte verilir.", en: "For general information only. Every patient is different; treatment decisions are made with your doctor after an examination." },
+    il_eyebrow:    { tr: "İletişim", en: "Contact" },
+    il_title:      { tr: "Randevu ve <em>iletişim</em>", en: "Appointments & <em>contact</em>" },
+    il_randevu_t:  { tr: "Muayene randevusu", en: "Clinic appointments" },
+    il_randevu_p:  { tr: "Doç. Dr. Sercan Kantarcı bir kamu hastanesinde çalışmaktadır. Randevular yalnızca Merkezi Hekim Randevu Sistemi (MHRS) üzerinden alınır.", en: "Assoc. Prof. Kantarcı works at a public hospital. Appointments are made only through Türkiye's Central Physician Appointment System (MHRS)." },
+    il_mhrs:       { tr: "MHRS'ye git", en: "Go to MHRS" },
+    il_182:        { tr: "ALO 182", en: "Call 182" },
+    il_hastane_t:  { tr: "Hastane", en: "Hospital" },
+    il_yol:        { tr: "Yol tarifi", en: "Directions" },
+    il_profil_t:   { tr: "Akademik profiller", en: "Academic profiles" },
+    il_eposta_t:   { tr: "Akademik iş birliği ve basın", en: "Academic collaboration & press" },
+    il_eposta_p:   { tr: "Hasta soruları için değil; araştırma, kongre ve basın talepleri için.", en: "Not for patient questions; for research, conference and press enquiries." },
+    il_sosyal_t:   { tr: "Sosyal medya", en: "Social media" },
+    il_uyari:      { tr: "Bu site ve sosyal medya hesapları üzerinden tıbbi danışmanlık verilmez. Acil durumlarda 112'yi arayın ya da en yakın acil servise başvurun.", en: "No medical advice is given through this site or social media. In an emergency, call 112 in Türkiye (or your local emergency number) or go to the nearest emergency department." },
+    footer_note:   { tr: "Bu site genel bilgilendirme amaçlıdır; muayene, tanı ve tedavinin yerine geçmez.", en: "This website is for general information only and is not a substitute for examination, diagnosis or treatment." },
+    footer_upd:    { tr: "Son güncelleme", en: "Last updated" },
+    doc_title:     { tr: "Doç. Dr. Sercan Kantarcı · Kadın Hastalıkları ve Doğum", en: "Assoc. Prof. Sercan Kantarcı, MD · Obstetrics & Gynecology" },
+    doc_desc:      { tr: "Doç. Dr. Sercan Kantarcı, SBÜ İzmir Tepecik Eğitim ve Araştırma Hastanesi Kadın Hastalıkları ve Doğum Kliniği. Laparoskopik, vNOTES ve robotik jinekolojik cerrahi, bilimsel yayınlar ve randevu bilgisi.",
+                     en: "Assoc. Prof. Sercan Kantarcı, Department of Obstetrics and Gynecology, İzmir Tepecik Training and Research Hospital. Laparoscopic, vNOTES and robotic gynecologic surgery, publications and appointment information." }
+  };
   /* =========================================== */
 
-  function $(s){ return document.querySelector(s); }
+  var ICONS = {
+    arrow:    '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    search:   '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    menu:     '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    close:    '<path d="M6 6l12 12M18 6 6 18"/>',
+    plus:     '<path d="M12 5v14M5 12h14"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    phone:    '<path d="M5 4h3.5l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5A16.5 16.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/>',
+    pin:      '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    route:    '<path d="M3.5 11 20.5 3.5 13 20.5l-2-7.5z"/>',
+    book:     '<path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v12.5H8.5A3.5 3.5 0 0 1 5 17z"/><path d="M5 17a3.5 3.5 0 0 1 3.5-3.5H19M9 8.5h6"/>',
+    mail:     '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    info:     '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.01"/>',
+    target:   '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+    scope:    '<path d="M3.5 20.5 13 11"/><circle cx="16.5" cy="7.5" r="4"/><path d="M15 9l-1.2 1.2M8 16l1.5 1.5"/>',
+    heart:    '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
+    layers:   '<path d="M12 4 3.5 8.5 12 13l8.5-4.5z"/><path d="M3.5 12.5 12 17l8.5-4.5"/><path d="M3.5 16.5 12 21l8.5-4.5"/>',
+    micro:    '<path d="M10 3.5h3.5v8H10z"/><path d="M11.75 11.5V14M5 20.5h14M15.5 9.5a5.5 5.5 0 0 1 0 11M7.5 17h6"/>',
+    cap:      '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11M21.5 9v5"/>',
+    instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/>',
+    youtube:  '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.3 5 2.7-5 2.7z"/>',
+    linkedin: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/>',
+    x:        '<path d="M5 4.5 19 19.5M19 4.5 5 19.5"/>',
+    tiktok:   '<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.5 2.3 4 5 4"/>'
+  };
+
+  var dil = "tr";
+  var durum = { alan: "tumu", q: "", hepsi: false };
+  var ILK_GORUNEN = 8;
+
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
       return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
     });
   }
+  function ico(name){
+    return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + '</svg>';
+  }
+  function t(v){ return (v && typeof v === "object") ? (v[dil] != null ? v[dil] : v.tr) : (v == null ? "" : v); }
+  function m(key, vars){
+    var s = t(METIN[key]);
+    if (dil === "en" && vars && vars.n === 1 && METIN[key].en1) s = METIN[key].en1;
+    return doldur(s, vars);
+  }
+  function doldur(s, vars){
+    return String(s).replace(/\{(\w+)\}/g, function(_, k){ return vars && vars[k] != null ? vars[k] : ""; });
+  }
+  function sade(s){ // aramada büyük/küçük harf ve Türkçe karakter farkını yok say
+    return String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
+  }
+  function tamAd(){ return KISI.ad + " " + KISI.soyad; }
 
-  function renderServices(){
-    $("#services").innerHTML = SERVICES.map(function(s){
-      return '<article class="card"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></article>';
+  /* ---------- Yayın sayıları ---------- */
+  var yillar = YAYINLAR.map(function(p){ return p.yil; });
+  var SAYI = {
+    yayin: YAYINLAR.length,
+    ilk: YAYINLAR.filter(function(p){ return p.ilk; }).length,
+    ilkYil: Math.min.apply(null, yillar),
+    sonYil: Math.max.apply(null, yillar)
+  };
+  SAYI.sonYilAdet = YAYINLAR.filter(function(p){ return p.yil === SAYI.sonYil; }).length;
+  function alanAdet(id){ return YAYINLAR.filter(function(p){ return p.alan.indexOf(id) > -1; }).length; }
+  function alanAdlari(p){ // başlıklar İngilizce; Türkçe aramada alan adları da eşleşsin
+    return ALANLAR.filter(function(a){ return p.alan.indexOf(a.id) > -1; })
+      .map(function(a){ return a.baslik.tr + " " + a.baslik.en; }).join(" ");
+  }
+
+  /* ---------- Sabit metinler ---------- */
+  function applyStatic(){
+    document.documentElement.lang = dil;
+    document.title = m("doc_title");
+    $('meta[name="description"]').setAttribute("content", m("doc_desc"));
+    $$("[data-i18n]").forEach(function(el){ el.textContent = m(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-html]").forEach(function(el){ el.innerHTML = m(el.getAttribute("data-i18n-html")); });
+    var k = { unvan: t(KISI.unvan), tamAd: tamAd(), brans: t(KISI.brans), kurum: t(KISI.kurum), klinik: t(KISI.klinik), adres: KISI.adres };
+    $$("[data-k]").forEach(function(el){ el.textContent = k[el.getAttribute("data-k")]; });
+    $("#pubSearch").placeholder = m("pub_search");
+    $("#pubSearch").setAttribute("aria-label", m("pub_search"));
+    $("#coordNH").textContent = m("coord_nh");
+    $("#coordIZ").textContent = m("coord_iz");
+    $("#menuBtn").setAttribute("aria-label", m("menu"));
+    $$(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === dil)); });
+    $("#guncelleme").textContent = t(GUNCELLEME);
+  }
+
+  /* ---------- Hero ---------- */
+  function renderHero(){
+    $("#stats").innerHTML = [
+      [SAYI.yayin, m("stat_yayin")],
+      [SAYI.ilk, m("stat_ilk")],
+      [SAYI.sonYilAdet, m("stat_yil", { yil: SAYI.sonYil })]
+    ].map(function(s){ return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join("");
+
+    var frame = $("#frame");
+    if (KISI.foto){
+      frame.innerHTML = '<img src="' + esc(KISI.foto) + '" alt="' + esc(t(KISI.unvan) + " " + tamAd()) + '" width="880" height="1100">';
+    } else {
+      frame.innerHTML =
+        '<svg class="rings" viewBox="0 0 400 500" fill="none" stroke="currentColor" aria-hidden="true">' +
+          [70, 120, 170, 220, 270].map(function(r){ return '<circle cx="200" cy="215" r="' + r + '" stroke-width="1"/>'; }).join("") +
+        '</svg>' +
+        '<span class="monogram" aria-hidden="true">' + esc(KISI.ad.charAt(0) + KISI.soyad.charAt(0)) + '</span>' +
+        (YALE.goster ? '<span class="frame-cap">' + esc(m("frame_cap")) + '</span>' : "");
+    }
+    $("#now").hidden = !(YALE.goster && YALE.simdi);
+  }
+
+  /* ---------- Hakkında ---------- */
+  function renderBio(){
+    var vars = { yayin: SAYI.yayin, ilkYil: SAYI.ilkYil };
+    $("#bio").innerHTML = HAKKINDA.map(function(p){ return '<p>' + esc(doldur(t(p), vars)) + '</p>'; }).join("");
+
+    var rows = [
+      [m("f_unvan"), t(KISI.unvanUzun)],
+      [m("f_brans"), t(KISI.brans)],
+      [m("f_kurum"), t(KISI.kurum)],
+      [m("f_odak"), m("f_odak_v")]
+    ];
+    if (YALE.goster && YALE.simdi) rows.splice(3, 0, [m("f_simdi"), m("f_simdi_v")]);
+    $("#facts").innerHTML = rows.map(function(r){ return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join("");
+  }
+
+  /* ---------- Çalışma alanları ---------- */
+  function renderAlanlar(){
+    $("#areas").innerHTML = ALANLAR.map(function(a){
+      return '<button type="button" class="area" data-alan="' + esc(a.id) + '">' +
+        '<span class="area-ico">' + ico(a.ico) + '</span>' +
+        '<h3>' + esc(t(a.baslik)) + '</h3>' +
+        '<p>' + esc(t(a.metin)) + '</p>' +
+        '<span class="area-foot"><span>' + esc(m("al_count", { n: alanAdet(a.id) })) + '</span>' + ico("arrow") + '</span>' +
+      '</button>';
     }).join("");
   }
 
-  $("#slogan").textContent = SLOGAN;
-  $("#contact").textContent = ADRES;
-  $("#wa").href = "https://wa.me/" + WHATSAPP_NO + "?text=" + encodeURIComponent("Merhaba! Siteniz üzerinden yazıyorum.");
+  /* ---------- Yale ---------- */
+  function renderYale(){
+    $("#yale").hidden = !YALE.goster;
+    $("#yaleText").textContent = t(YALE.simdi ? YALE.metinSimdi : YALE.metinGecmis);
+  }
+
+  /* ---------- Yayınlar ---------- */
+  function renderChips(){
+    var chips = [{ id: "tumu", ad: m("pub_all"), n: SAYI.yayin }, { id: "ilk", ad: m("pub_first"), n: SAYI.ilk }]
+      .concat(ALANLAR.map(function(a){ return { id: a.id, ad: t(a.baslik), n: alanAdet(a.id) }; }));
+    $("#chips").innerHTML = chips.map(function(c){
+      return '<button type="button" class="chip" data-alan="' + esc(c.id) + '" aria-pressed="' + (durum.alan === c.id) + '">' + esc(c.ad) + '<span>' + esc(c.n) + '</span></button>';
+    }).join("");
+  }
+
+  function renderYayinlar(){
+    var q = sade(durum.q.trim());
+    var list = YAYINLAR.filter(function(p){
+      if (durum.alan === "ilk" && !p.ilk) return false;
+      if (durum.alan !== "tumu" && durum.alan !== "ilk" && p.alan.indexOf(durum.alan) < 0) return false;
+      if (q && sade(p.baslik + " " + p.dergi + " " + p.yazar + " " + p.yil + " " + alanAdlari(p)).indexOf(q) < 0) return false;
+      return true;
+    });
+    var kisitli = durum.alan === "tumu" && !q && !durum.hepsi && list.length > ILK_GORUNEN;
+    var shown = kisitli ? list.slice(0, ILK_GORUNEN) : list;
+    var oncekiYil = null;
+
+    $("#pubs").innerHTML = shown.length ? shown.map(function(p){
+      var rep = p.yil === oncekiYil; oncekiYil = p.yil;
+      var yazar = p.ilk ? '<b>' + esc(p.yazar) + '</b>' : esc(p.yazar);
+      var links = (p.ilk ? '<span class="badge">' + esc(m("pub_first")) + '</span>' : "") +
+        '<a href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener">DOI' + ico("external") + '</a>' +
+        (p.pmid ? '<a href="https://pubmed.ncbi.nlm.nih.gov/' + esc(p.pmid) + '/" target="_blank" rel="noopener">PubMed' + ico("external") + '</a>' : "");
+      return '<li class="pub">' +
+        '<div class="pub-year' + (rep ? " rep" : "") + '"' + (rep ? ' aria-hidden="true"' : "") + '>' + esc(p.yil) + '</div>' +
+        '<div><h3><a href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener">' + esc(p.baslik) + '</a></h3>' +
+        '<p class="pub-meta">' + yazar + ' ' + esc(m("pub_etal")) + ' · <em>' + esc(p.dergi) + '</em></p>' +
+        '<div class="pub-links">' + links + '</div></div>' +
+      '</li>';
+    }).join("") : '<li class="pub-empty">' + esc(m("pub_empty")) + '</li>';
+
+    var more = $("#pubMore");
+    var acilabilir = durum.alan === "tumu" && !q && list.length > ILK_GORUNEN;
+    more.hidden = !acilabilir;
+    more.textContent = durum.hepsi ? m("pub_less") : m("pub_more", { n: list.length });
+    more.setAttribute("aria-expanded", String(durum.hepsi));
+  }
+
+  function renderPubHead(){
+    $("#pubSub").textContent = m("pub_sub", { n: SAYI.yayin, ilk: SAYI.ilkYil, son: SAYI.sonYil });
+    $("#pubmedAll").href = PUBMED_ARAMA;
+  }
+
+  function setAlan(id){
+    durum.alan = id;
+    durum.hepsi = false;
+    $$("#chips .chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c.getAttribute("data-alan") === id)); });
+    renderYayinlar();
+  }
+
+  /* ---------- SSS ---------- */
+  function renderSSS(){
+    var acik = $$("#faq details").map(function(d){ return d.open; });
+    $("#faq").innerHTML = SSS.map(function(f, i){
+      var c = t(f.c) + (f.ekYale && YALE.goster && YALE.simdi ? " " + t(f.ekYale) : "");
+      return '<details' + (acik[i] ? " open" : "") + '><summary>' + esc(t(f.s)) + ico("plus") + '</summary><p class="ans">' + esc(c) + '</p></details>';
+    }).join("");
+  }
+
+  /* ---------- İletişim ---------- */
+  function renderIletisim(){
+    $("#mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Tepecik Eğitim ve Araştırma Hastanesi, " + KISI.adres);
+    $("#profiles").innerHTML = PROFILLER.filter(function(p){ return p.url; }).map(function(p){
+      return '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.ad) + ' <span>' + esc(t(p.not)) + '</span></a></li>';
+    }).join("");
+
+    var html = "";
+    var sosyal = SOSYAL.filter(function(s){ return s.url; });
+    if (sosyal.length){
+      html += '<div style="margin-top:40px"><h3 class="eyebrow">' + esc(m("il_sosyal_t")) + '</h3><div class="social">' +
+        sosyal.map(function(s){ return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener me">' + ico(s.ico) + esc(s.ad) + '</a>'; }).join("") +
+      '</div></div>';
+    }
+    if (KISI.eposta){
+      html += '<div class="card" style="margin-top:16px"><span class="card-ico">' + ico("mail") + '</span><h3>' + esc(m("il_eposta_t")) + '</h3><p>' + esc(m("il_eposta_p")) + '</p>' +
+        '<div class="actions"><a class="btn btn-ghost" href="mailto:' + esc(KISI.eposta) + '">' + esc(KISI.eposta) + '</a></div></div>';
+    }
+    $("#extraContact").innerHTML = html;
+  }
+
+  /* ---------- Arama motorları için yapılandırılmış veri ---------- */
+  function renderJsonLd(){
+    var sameAs = PROFILLER.concat(SOSYAL).map(function(p){ return p.url; }).filter(Boolean);
+    var data = {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: tamAd(),
+      honorificPrefix: t(KISI.unvan),
+      jobTitle: dil === "tr" ? "Kadın Hastalıkları ve Doğum Uzmanı, Doçent" : "Associate Professor of Obstetrics and Gynecology",
+      knowsAbout: ALANLAR.map(function(a){ return t(a.baslik); }),
+      worksFor: {
+        "@type": "Hospital",
+        name: t(KISI.kurum),
+        address: { "@type": "PostalAddress", streetAddress: "Güney Mah. 1140/1 Sok. No:1", postalCode: "35180", addressLocality: "Konak", addressRegion: "İzmir", addressCountry: "TR" }
+      },
+      sameAs: sameAs
+    };
+    var s = $("#jsonld") || document.head.appendChild(Object.assign(document.createElement("script"), { id: "jsonld", type: "application/ld+json" }));
+    s.textContent = JSON.stringify(data);
+  }
+
+  /* ---------- Dil ---------- */
+  function renderAll(){
+    applyStatic();
+    renderHero();
+    renderBio();
+    renderAlanlar();
+    renderYale();
+    renderPubHead();
+    renderChips();
+    renderYayinlar();
+    renderSSS();
+    renderIletisim();
+    renderJsonLd();
+  }
+  function setDil(l){
+    dil = l === "en" ? "en" : "tr";
+    try { localStorage.setItem("dil", dil); } catch(e){}
+    renderAll();
+  }
+
+  /* ---------- Başlat ---------- */
+  var param = new URLSearchParams(location.search).get("lang");
+  var kayitli = null;
+  try { kayitli = localStorage.getItem("dil"); } catch(e){}
+  dil = param || kayitli || ((navigator.language || "tr").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+  if (dil !== "en") dil = "tr";
+
+  $$("[data-ico]").forEach(function(el){ el.innerHTML = ico(el.getAttribute("data-ico")) + el.innerHTML; });
+  renderAll();
   $("#yil").textContent = new Date().getFullYear();
-  renderServices();
+
+  $$(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setDil(b.getAttribute("data-lang")); }); });
+
+  $("#chips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (b) setAlan(b.getAttribute("data-alan"));
+  });
+  $("#areas").addEventListener("click", function(e){
+    var b = e.target.closest(".area"); if (!b) return;
+    setAlan(b.getAttribute("data-alan"));
+    $("#yayinlar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  $("#pubSearch").addEventListener("input", function(e){ durum.q = e.target.value; renderYayinlar(); });
+  $("#pubMore").addEventListener("click", function(){ durum.hepsi = !durum.hepsi; renderYayinlar(); });
+
+  // Mobil menü
+  var menuBtn = $("#menuBtn"), mobileNav = $("#mobileNav");
+  function menu(ac){
+    mobileNav.hidden = !ac;
+    menuBtn.setAttribute("aria-expanded", String(ac));
+    menuBtn.innerHTML = ico(ac ? "close" : "menu");
+  }
+  menuBtn.addEventListener("click", function(){ menu(mobileNav.hidden); });
+  mobileNav.addEventListener("click", function(e){ if (e.target.closest("a")) menu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !mobileNav.hidden){ menu(false); menuBtn.focus(); } });
+  matchMedia("(min-width:921px)").addEventListener("change", function(e){ if (e.matches) menu(false); });
+
+  // Kaydırınca başlık çizgisi
+  var top = $("#top");
+  function onScroll(){ top.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Görünme animasyonu ve menüde aktif bölüm
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    $$(".reveal").forEach(function(el){ io.observe(el); });
+
+    var navLinks = $$(".nav a");
+    var spy = new IntersectionObserver(function(list){
+      list.forEach(function(en){
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a){ a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id)); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["hakkinda", "alanlar", "yayinlar", "sss", "iletisim"].forEach(function(id){ spy.observe(document.getElementById(id)); });
+  } else {
+    $$(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
 })();
 </script>
 </body>
