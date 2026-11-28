@@ -12,7 +12,13 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Doç. Dr. Sercan Kantarcı · Kadın Hastalıkları ve Doğum">
 <meta property="og:description" content="İzmir Tepecik Eğitim ve Araştırma Hastanesi. Laparoskopik cerrahi, ürojinekoloji, vNOTES ve robotik cerrahi; özgeçmiş, yayınlar ve randevu bilgisi.">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://kantarcimert95-arch.github.io/sercan-kantarci/">
+<meta property="og:image" content="https://kantarcimert95-arch.github.io/sercan-kantarci/images/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Önizleme dönemi: Sercan metinleri onaylayana kadar arama motorlarına kapalı. Onaydan sonra bu satırı sil. -->
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231D5A6B'/%3E%3Ctext x='16' y='21.6' font-family='Georgia,serif' font-size='15' font-style='italic' fill='%23F6F3EE' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -696,17 +702,25 @@ p{margin:0}
                en: "Early surgical experience of new specialists, simulator-based laparoscopy training, learning curves and early postoperative outcomes." } }
   ];
 
-  // Hakemli yayınlar: Sercan'ın özgeçmişindeki kayıtlar (2026-11-28), yeniden eskiye.
+  // Hakemli yayınlar: Sercan'ın özgeçmişi (2026-11-28) + CV'de olmayıp onaylanan 8 makale (PubMed/DergiPark), yeniden eskiye.
   // CV'deki kongre özet kitabı (Aegean J Obstet Gynecol 2021) Mert'in kararıyla listede yok.
   // ilk: true → Sercan Kantarcı ilk yazar. yazar: ilk yazar. doi/pmid yoksa bağlantı çıkmaz.
   var YAYINLAR = [
+    { yil: 2026, yazar: "Purut YE", baslik: "Same margin, different lesion: margin subtype, glandular involvement, and endocervical curettage status as predictors of residual CIN2+ at repeat loop electrosurgical excision procedure: an 11-year retrospective cohort study", dergi: "Rev Assoc Med Bras", doi: "10.1590/1806-9282.20261101", pmid: "43017952", alan: ["onkoloji"] },
+    { yil: 2026, yazar: "Dağlı U", baslik: "Origin-level uterine artery ligation in laparoscopic hysterectomy for intraligamentary myoma", dergi: "JSLS", doi: "10.4293/JSLS.2026.00090", pmid: "42910060", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Sarıkaya S", baslik: "vNOTES versus laparoscopic lateral suspension for advanced pelvic organ prolapse: a single-center, single-surgeon retrospective cohort study", dergi: "J Clin Med", doi: "10.3390/jcm15187250", pmid: "42796022", alan: ["vnotes", "pelvik", "laparoskopi"] },
     { yil: 2026, yazar: "Karabulut A", baslik: "Vulvar re-antisepsis and urinary tract infection after CO2 cystoscopy in laparoscopic hysterectomy", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.12428", pmid: "42682003", alan: ["pelvik", "laparoskopi"] },
     { yil: 2026, yazar: "Bölükbaşı M", baslik: "Does prior cesarean section increase the risk of periumbilical adhesions in total laparoscopic hysterectomy?", dergi: "Videosurgery Miniinv", doi: "10.20452/wiitm.2026.18035", pmid: "42582906", alan: ["laparoskopi"] },
     { yil: 2026, yazar: "Karabulut A", baslik: "Thiol-disulfide homeostasis in ovarian cancer: comparative analysis with benign neoplasia and healthy women", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.55257", pmid: "41982146", alan: ["onkoloji"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Emergency gynecologic surgery outcomes during working and off-hours", dergi: "JSLS", doi: "10.4293/JSLS.2026.00052", pmid: "42559505", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Küçükatalay Ö", baslik: "Impact of intraperitoneal drain placement on postoperative pain after total laparoscopic hysterectomy", dergi: "JSLS", doi: "10.4293/JSLS.2026.00012", pmid: "42016898", alan: ["laparoskopi"] },
+    { yil: 2026, yazar: "Arkan K", baslik: "Revisiting maternal adiposity: subcutaneous fat thickness as a robust predictor of insulin requirement in gestational diabetes mellitus", dergi: "Ginekol Pol", doi: "10.5603/gpl.107816", pmid: "41879368", alan: ["obstetri"] },
     { yil: 2026, yazar: "Karabulut A", baslik: "Delayed motherhood: birth outcomes at extremely advanced maternal age: a retrospective cohort study", dergi: "Medicine (Baltimore)", doi: "10.1097/MD.0000000000047017", pmid: "41559997", alan: ["obstetri"] },
     { yil: 2026, yazar: "Karabulut A", baslik: "Risk factors for complicated tubo-ovarian abscess surgery", dergi: "JSLS", doi: "10.4293/JSLS.2025.00131", pmid: "41716563", alan: ["laparoskopi"] },
     { yil: 2026, yazar: "Ata C", baslik: "Comparison of elastography score and strain ratio values according to the presence of stress urinary incontinence in transperineal elastography", dergi: "Front Med (Lausanne)", doi: "10.3389/fmed.2026.1753479", pmid: "41816672", alan: ["pelvik"] },
     { yil: 2026, yazar: "Kantarcı S", ilk: true, baslik: "Role of postoperative renal ultrasound in identifying ureteral injury despite normal intraoperative jet flow", dergi: "Turk J Obstet Gynecol", doi: "10.4274/tjod.galenos.2026.32784", pmid: "41700013", alan: ["pelvik", "laparoskopi"] },
+    { yil: 2026, yazar: "Karabulut A", baslik: "Comparative clinical outcomes of V-NOTES and total laparoscopic hysterectomy: a one-year retrospective cohort study at a tertiary center", dergi: "Jinekoloji-Obstetrik ve Neonatoloji Tıp Dergisi", doi: "10.38136/jgon.1913993", alan: ["vnotes", "laparoskopi"] },
+    { yil: 2026, yazar: "Uçar İ", baslik: "Perinatal outcomes in adolescent pregnancies: a retrospective cohort study", dergi: "Ege Tıp Dergisi", doi: "10.19161/etd.1865019", alan: ["obstetri"] },
     { yil: 2026, yazar: "Kantarcı S", ilk: true, baslik: "The impact of parietal peritoneal closure on postoperative recovery following cesarean section: a prospective observational study", dergi: "Ege Tıp Dergisi", doi: "10.19161/etd.1772256", alan: ["obstetri"] },
     { yil: 2025, yazar: "Kantarcı S", ilk: true, baslik: "Minimally invasive hysterectomy approaches: comparative learning curves and perioperative outcomes of robotic versus V-NOTES techniques", dergi: "J Clin Med", doi: "10.3390/jcm14248743", pmid: "41464645", alan: ["vnotes", "laparoskopi", "egitim"] },
     { yil: 2025, yazar: "Uçar İ", baslik: "Pregnancy outcomes in isolated fetal cerebral ventriculomegaly", dergi: "J Fetal Med", doi: "10.1055/s-0046-1818536", alan: ["obstetri"] },
@@ -847,7 +861,7 @@ p{margin:0}
     pub_more:      { tr: "Tümünü göster ({n})", en: "Show all ({n})" },
     pub_less:      { tr: "Daha az göster", en: "Show fewer" },
     pub_etal:      { tr: "ve ark.", en: "et al." },
-    pub_note:      { tr: "Liste Doç. Dr. Kantarcı'nın özgeçmişinden alınmıştır.", en: "Taken from Assoc. Prof. Kantarcı's CV." },
+    pub_note:      { tr: "Liste Doç. Dr. Kantarcı'nın özgeçmişi, PubMed ve DergiPark kayıtlarından derlenmiştir.", en: "Compiled from Assoc. Prof. Kantarcı's CV, PubMed and DergiPark records." },
     pub_pubmed_all:{ tr: "PubMed'de gör", en: "View on PubMed" },
     sss_eyebrow:   { tr: "Bilgi köşesi", en: "Patient information" },
     sss_title:     { tr: "Sık sorulan <em>sorular</em>", en: "Frequently asked <em>questions</em>" },

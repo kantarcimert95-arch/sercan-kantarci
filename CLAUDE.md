@@ -22,7 +22,7 @@ python3 -m http.server -d site 8000   # then http://localhost:8000  (?lang=en fo
 - `HAKKINDA` (bio paragraphs; `{yayin}`, `{ilkYil}`, `{kitap}`, `{bildiri}` are filled from the data), `KARIYER` (CV timeline; `simdi` = ongoing, `yale` = follows `YALE.simdi`), `SERTIFIKA`, `ALANLAR` (focus-area cards), `YAYINLAR` (peer-reviewed publications), `KITAP` (book chapters), `BILDIRI` (oral presentations), `PROFILLER` (academic links), `SOSYAL` (social links), `SSS` (FAQ), `GUNCELLEME`
 - `METIN`: every fixed UI string in both languages. `*_title` keys may contain `<em>` and are injected with `data-i18n-html`; everything else uses `data-i18n` (textContent).
 
-Counts in the hero, cards, chips, tabs and bio are computed from `YAYINLAR` / `KITAP` / `BILDIRI`; never type a number into the text. Publications mirror Sercan's own CV (source of truth); don't add a paper he hasn't confirmed. Each publication's `alan` array must use `ALANLAR[].id` values; clicking a card or chip filters by it (and switches to the Articles tab). New publications go at the top of `YAYINLAR` (newest first). `ilk: true` marks first-author papers. `doi` / `pmid` are optional; without a DOI the title is plain text.
+Counts in the hero, cards, chips, tabs and bio are computed from `YAYINLAR` / `KITAP` / `BILDIRI`; never type a number into the text. Publications = Sercan's CV plus 8 papers he confirmed (found on PubMed/DergiPark); don't add a paper he hasn't confirmed. The CV's congress abstract book is deliberately left out. Each publication's `alan` array must use `ALANLAR[].id` values; clicking a card or chip filters by it (and switches to the Articles tab). New publications go at the top of `YAYINLAR` (newest first). `ilk: true` marks first-author papers. `doi` / `pmid` are optional; without a DOI the title is plain text.
 
 The publications section has three tabs (`#tabs`, `setTab()`): articles (filter chips + search), book chapters, oral presentations. On phones (≤620px) the tabs become wrapping pills.
 
@@ -30,7 +30,7 @@ Lists are rendered by `render*()` functions; don't hardcode them in the HTML. In
 
 **Theming:** colors are CSS custom properties on `:root`. Dark mode values are defined twice — under `@media (prefers-color-scheme: dark)` guarded by `:root:not([data-theme="light"])`, and under `:root[data-theme="dark"]` — so any token change must be made in both dark blocks. The Yale band is dark in both themes and overrides `--warm` locally.
 
-**Images** go under `site/images/`. `sercan-kantarci.jpg` is the portrait (from his CV, 880px wide; frame is 3:4 with `object-position: 50% 30%`), set via `KISI.foto`. `paylasim.jpg` (1200×630) is the social share image; scrapers need an absolute URL, so add `<meta property="og:image" content="https://<live address>/images/paylasim.jpg">` and `twitter:card` → `summary_large_image` once the live address is known. Personal phone number and birth year from his CV must not go on the site.
+**Images** go under `site/images/`. `sercan-kantarci.jpg` is the portrait (from his CV, 880px wide; frame is 3:4 with `object-position: 50% 30%`), set via `KISI.foto`. `paylasim.jpg` (1200×630) is the social share image; `og:image` / `og:url` use absolute GitHub Pages URLs, update them if a custom domain is connected. During the preview period the page has `<meta name="robots" content="noindex, nofollow">`; remove it once Sercan approves the texts. Personal phone number and birth year from his CV must not go on the site.
 
 ## Content rules (health information and advertising)
 
@@ -43,4 +43,4 @@ He works at a public hospital; the site is informational, not a private-practice
 
 ## Known placeholders
 
-See `MUSTERI.md` → Açık işler. In short: bio is rewritten from his CV's "Interest" text and the FAQ/area texts are drafts awaiting his approval; social links and ORCID empty (hidden); FAQ awaiting his review; two publications lack a DOI and one lacks a journal name; og:image meta not added yet.
+See `MUSTERI.md` → Açık işler. In short: bio is rewritten from his CV's "Interest" text and the FAQ/area texts are drafts awaiting his approval; social links and ORCID empty (hidden); FAQ awaiting his review; two publications lack a DOI and one lacks a journal name; page is noindex until approval.
