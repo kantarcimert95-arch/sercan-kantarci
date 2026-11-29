@@ -245,6 +245,12 @@ p{margin:0}
 .band{--warm:#EBA283; background:var(--band); color:var(--band-ink); position:relative; overflow:hidden}   /* koyu zeminde açık kil rengi */
 .band h2 em{color:var(--band-ink); opacity:.92}
 .band.sec{padding:clamp(56px, 7vw, 88px) 0}
+.yale-foto{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin-top:clamp(28px, 4vw, 44px)}
+.yale-foto:empty{display:none}
+.yale-foto figure{margin:0; display:grid; gap:8px}
+.yale-foto img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:16px; background:color-mix(in srgb, var(--band-ink) 8%, transparent)}
+.yale-foto figcaption{font-size:.84rem; color:var(--band-muted)}
+@media (max-width:760px){ .yale-foto{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px} }
 .band p{color:var(--band-muted); font-size:1.1rem; line-height:1.75; margin-top:22px; max-width:64ch}
 
 /* ---------- Yayınlar ---------- */
@@ -484,6 +490,7 @@ p{margin:0}
         <h2 data-i18n-html="yale_title"></h2>
         <p id="yaleText"></p>
       </div>
+      <div class="yale-foto reveal" id="yaleFoto"></div>
     </div>
   </section>
 
@@ -845,6 +852,9 @@ p{margin:0}
   function renderYale(){
     $("#yale").hidden = !YALE.goster;
     $("#yaleText").textContent = t(YALE.simdi ? YALE.metinSimdi : YALE.metinGecmis);
+    $("#yaleFoto").innerHTML = (YALE.fotograflar || []).map(function(f){
+      return '<figure><img src="' + esc(f.src) + '" alt="' + esc(t(f.alt)) + '" width="617" height="617" loading="lazy"><figcaption>' + esc(t(f.alt)) + '</figcaption></figure>';
+    }).join("");
   }
 
   /* ---------- Yayınlar ---------- */

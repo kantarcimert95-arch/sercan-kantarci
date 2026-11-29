@@ -53,7 +53,37 @@
     "metinGecmis": {
       "tr": "Doç. Dr. Sercan Kantarcı, 2026–2027 döneminde Yale Tıp Fakültesi'nin (Yale School of Medicine) Kadın Hastalıkları, Doğum ve Üreme Bilimleri Bölümü'nde üç aylık bir misafir dönem geçirdi.",
       "en": "In 2026–2027, Assoc. Prof. Sercan Kantarcı spent a three-month visiting period at Yale School of Medicine, Department of Obstetrics, Gynecology & Reproductive Sciences."
-    }
+    },
+    "fotograflar": [
+      {
+        "src": "images/yale-1.jpg",
+        "alt": {
+          "tr": "Yale Üniversitesi'nde",
+          "en": "At Yale University"
+        }
+      },
+      {
+        "src": "images/yale-2.jpg",
+        "alt": {
+          "tr": "Ameliyathane kıyafetiyle",
+          "en": "In surgical scrubs"
+        }
+      },
+      {
+        "src": "images/yale-3.jpg",
+        "alt": {
+          "tr": "Kütüphanede çalışırken",
+          "en": "Working in the library"
+        }
+      },
+      {
+        "src": "images/yale-4.jpg",
+        "alt": {
+          "tr": "New Haven'da sonbahar",
+          "en": "Autumn in New Haven"
+        }
+      }
+    ]
   },
   "HAKKINDA": [
     {
